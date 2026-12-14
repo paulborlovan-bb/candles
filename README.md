@@ -1,0 +1,24 @@
+# Blow out the candles
+
+Website 01 of 30 by Paul Borlovan.
+
+A page lit by five candles. Blow into your mic: the flames lean away, go out one by one, and the smoke writes a message. Tap to light them again.
+
+**Live:** https://paulborlovan-bb.github.io/candles/
+
+**Send your own:** press "Send your own candles", type a message, copy the link. Whoever opens it blows out the candles and the smoke writes your words. The message lives only in the link (after the `#`), so nothing is stored anywhere.
+
+## How it works
+- One HTML file, no library. Everything is drawn on a canvas.
+- The mic level comes from the Web Audio API (an analyser node, loudness only). The sound never leaves the browser and nothing is recorded.
+- Each flame has its own strength. A soft breath bends them; a strong one puts them out, the weakest first.
+- The words are sampled from text drawn off screen. Each smoke grain gets a point in a letter and is pulled there by a spring.
+- No mic? Hold the space bar or the screen.
+
+Keys: `H` hides the text and buttons, `R` lights the candles again, `D` shows the mic meter.
+
+## Use it
+Free to use and change (MIT licence). Run it locally with `node serve.mjs` and open http://localhost:8797 (the mic needs https or localhost).
+
+![Candles lit](preview/desktop-lit.jpg)
+![The smoke writes the words](preview/desktop-smoke-words.jpg)
