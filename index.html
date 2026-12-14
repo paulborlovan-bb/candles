@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blow out the candles · Website 01 of 30</title>
 <meta name="description" content="A website lit by candles. Blow into your mic, and the smoke writes a message.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="theme-color" content="#f5f5f7">
 <meta property="og:title" content="Blow out the candles">
-<meta property="og:description" content="Make a wish, then blow into your mic. The smoke writes the words.">
+<meta property="og:description" content="Five candles in soft daylight. Make a wish, blow into your mic, and the smoke writes the words.">
 <meta property="og:image" content="https://paulborlovan-bb.github.io/candles/preview/desktop-lit.jpg">
 <meta property="og:url" content="https://paulborlovan-bb.github.io/candles/">
 <meta name="twitter:card" content="summary_large_image">
@@ -15,67 +15,67 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <style>
-  /* Paul Borlovan look: Inter, Apple greys, glass chips, glossy pills, aura sky (from paulborlovan.com, dark theme) */
-  :root { --sky:#0a0a0c; --ink:#f5f5f7; --g1:#a1a1a6; --g2:#86868b; --lav:#A9AFFF; --blue:#3B44E0;
+  /* Paul Borlovan look, light: Inter, Apple greys, glass chips, glossy dark pills (from paulborlovan.com) */
+  :root { --bg:#f5f5f7; --ink:#1d1d1f; --g1:#6e6e73; --g2:#86868b; --lav:#A9AFFF; --blue:#3B44E0;
     --pad:max(4vw,16px); --ease:cubic-bezier(.25,.1,.25,1); --ease-out:cubic-bezier(.22,1,.36,1);
-    --glass:rgba(255,255,255,.06); --gline:rgba(255,255,255,.12);
-    --gsh:inset 0 1px 0 rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.3),0 18px 40px -18px rgba(0,0,0,.7); }
+    --glass:rgba(255,255,255,.56); --gline:rgba(255,255,255,.8);
+    --gsh:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 14px 34px -16px rgba(0,0,0,.16); }
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:var(--sky); overflow:hidden;
+  html, body { margin:0; height:100%; background:var(--bg); overflow:hidden;
     font-family:Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; font-optical-sizing:auto;
     color:var(--ink); -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; }
-  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  canvas { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; background:var(--bg); }
   .top { position:fixed; z-index:2; top:max(18px, env(safe-area-inset-top)); left:var(--pad); right:var(--pad);
     display:flex; justify-content:space-between; pointer-events:none; transition:opacity .7s var(--ease); }
   .chip { display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 14px; border-radius:980px;
     background:var(--glass); border:1px solid var(--gline); box-shadow:var(--gsh);
-    -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4);
-    font-size:13px; font-weight:500; letter-spacing:-.01em; color:rgba(245,245,247,.86); }
-  .chip .dot { width:6px; height:6px; border-radius:50%; background:var(--lav); box-shadow:0 0 10px var(--lav); }
+    -webkit-backdrop-filter:blur(20px) saturate(1.6); backdrop-filter:blur(20px) saturate(1.6);
+    font-size:13px; font-weight:500; letter-spacing:-.01em; color:var(--ink); }
+  .chip .dot { width:6px; height:6px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 3px rgba(59,68,224,.14); }
   .title { position:fixed; z-index:1; left:0; right:0; top:var(--ty, 28vh); transform:translateY(-50%); text-align:center;
     padding:0 var(--pad); pointer-events:none; transition:opacity .9s var(--ease), filter .9s var(--ease), transform .9s var(--ease-out); }
-  .title .eyebrow { font-size:clamp(13px, 1.1vw, 15px); font-weight:600; letter-spacing:-.005em; color:var(--g2); margin-bottom:16px; }
+  .title .eyebrow { font-size:clamp(13px, 1.1vw, 15px); font-weight:600; letter-spacing:-.005em; color:var(--g1); margin-bottom:14px; }
   .title h1 { margin:0; font-size:var(--fs, 64px); font-weight:600; letter-spacing:-.045em; line-height:1.02;
-    background:linear-gradient(180deg, #ffffff 30%, #9c9caa); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    background:linear-gradient(180deg, #1d1d1f 30%, #5f5f68); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .title.out { opacity:0; filter:blur(12px); transform:translateY(calc(-50% - 16px)); }
   .ui { position:fixed; z-index:2; left:0; right:0; bottom:max(30px, env(safe-area-inset-bottom)); display:flex; flex-direction:column;
     align-items:center; gap:16px; text-align:center; padding:0 var(--pad); transition:opacity .7s var(--ease); }
-  .hint { font-size:17px; font-weight:500; letter-spacing:-.015em; color:rgba(245,245,247,.88); min-height:1.3em; }
+  .hint { font-size:17px; font-weight:500; letter-spacing:-.015em; color:var(--ink); min-height:1.3em; }
   .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
   .btn { position:relative; overflow:hidden; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:9px;
     min-height:46px; padding:0 22px; border-radius:980px; border:0; cursor:pointer; white-space:nowrap;
-    background:linear-gradient(180deg, #ffffff 0%, #f1f1f4 52%, #d8d8e0 100%); color:#1d1d1f;
+    background:linear-gradient(180deg, #4a4a50 0%, #1d1d1f 50%, #08080a 100%); color:#fff;
     font:inherit; font-size:17px; font-weight:500; letter-spacing:-.01em;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(0,0,0,.14), 0 0 0 1px rgba(255,255,255,.18), 0 14px 32px -12px rgba(169,175,255,.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.5), 0 0 0 1px rgba(0,0,0,.55), 0 12px 24px -12px rgba(0,0,0,.65);
     transition:transform .25s var(--ease), box-shadow .25s, opacity .4s; }
   .btn::after { content:""; position:absolute; top:0; bottom:0; left:-70%; width:45%; pointer-events:none;
-    background:linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent); transform:skewX(-20deg); transition:left .8s var(--ease); }
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.3), transparent); transform:skewX(-20deg); transition:left .8s var(--ease); }
   .btn:hover { transform:translateY(-1px); }
   .btn:hover::after { left:130%; }
   .btn svg { width:18px; height:18px; }
   .btn.glass { background:var(--glass); color:var(--ink); border:1px solid var(--gline); box-shadow:var(--gsh);
-    -webkit-backdrop-filter:blur(20px) saturate(1.4); backdrop-filter:blur(20px) saturate(1.4); }
-  .btn.glass::after { background:linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); }
+    -webkit-backdrop-filter:blur(20px) saturate(1.6); backdrop-filter:blur(20px) saturate(1.6); }
+  .btn.glass::after { background:linear-gradient(100deg, transparent, rgba(255,255,255,.8), transparent); }
   .small { font-size:13px; line-height:1.5; color:var(--g2); max-width:440px; letter-spacing:-.005em; }
   .hidden { opacity:0 !important; pointer-events:none !important; }
   .gone { display:none !important; }
   .sheet { position:fixed; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; padding:20px;
-    background:rgba(0,0,0,.45); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); transition:opacity .35s var(--ease); }
-  .card { width:min(440px, 100%); background:rgba(28,28,32,.72); border:1px solid var(--gline); border-radius:28px;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.1), 0 40px 80px -30px rgba(0,0,0,.8);
-    -webkit-backdrop-filter:blur(30px) saturate(1.5); backdrop-filter:blur(30px) saturate(1.5);
+    background:rgba(245,245,247,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:opacity .35s var(--ease); }
+  .card { width:min(440px, 100%); background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.9); border-radius:28px;
+    box-shadow:inset 0 1px 0 #fff, 0 40px 80px -30px rgba(0,0,0,.25);
+    -webkit-backdrop-filter:blur(30px) saturate(1.6); backdrop-filter:blur(30px) saturate(1.6);
     padding:28px 26px 24px; display:flex; flex-direction:column; gap:16px; text-align:left; }
   .ttl { font-size:24px; font-weight:600; letter-spacing:-.03em; }
   .sub { font-size:15px; color:var(--g1); line-height:1.45; letter-spacing:-.01em; }
-  input { width:100%; font:inherit; font-size:17px; letter-spacing:-.01em; color:#fff; background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:13px 15px; outline:none; transition:border-color .2s, box-shadow .2s; }
-  input:focus { border-color:var(--lav); box-shadow:0 0 0 4px rgba(169,175,255,.18); }
-  .meter { position:fixed; z-index:3; right:20px; bottom:20px; width:8px; height:120px; border-radius:4px; background:rgba(255,255,255,.08); overflow:hidden; }
-  .meter i { position:absolute; left:0; right:0; bottom:0; background:var(--lav); }
+  input { width:100%; font:inherit; font-size:17px; letter-spacing:-.01em; color:var(--ink); background:rgba(0,0,0,.035);
+    border:1px solid rgba(0,0,0,.08); border-radius:14px; padding:13px 15px; outline:none; transition:border-color .2s, box-shadow .2s; }
+  input:focus { border-color:var(--blue); box-shadow:0 0 0 4px rgba(59,68,224,.14); }
+  .meter { position:fixed; z-index:3; right:20px; bottom:20px; width:8px; height:120px; border-radius:4px; background:rgba(0,0,0,.08); overflow:hidden; }
+  .meter i { position:absolute; left:0; right:0; bottom:0; background:var(--blue); }
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Five candles on a dark table. Blow into your microphone to blow them out."></canvas>
+<canvas id="c" aria-label="Five candles on a stone plinth in soft daylight. Blow into your microphone to blow them out."></canvas>
 <div class="top" id="top"><span class="chip"><span class="dot"></span>Website 01 / 30</span><span class="chip">Paul Borlovan</span></div>
 <div class="title" id="title">
   <div class="eyebrow" id="eyebrow">Blow out the candles</div>
@@ -103,470 +103,621 @@
 </div>
 <div class="meter gone" id="meter"><i id="meterFill"></i></div>
 
-<script>
-(() => {
-  // ---------- setup ----------
-  const cvs = document.getElementById('c');
-  const ctx = cvs.getContext('2d');
-  const scene = document.createElement('canvas');
-  const sx = scene.getContext('2d');
-  const $ = id => document.getElementById(id);
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-  let W = 0, H = 0, DPR = 1, y0 = 0, u = 40;
-  let candles = [], parts = [], textPts = [];
-  let t = 0, last = performance.now();
-  let blow = 0, hold = false, holdAmt = 0, downT = 0;
-  let mic = null;
-  let state = 'lit';           // lit -> writing -> done -> (tap) lit
-  let writeT = 0, released = false;
-  let litSmooth = 1, glow = 0;
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const n2 = (x, y) => Math.sin(x * 1.7 + y * 0.9) * 0.5 + Math.sin(x * 0.63 - y * 1.31 + 1.7) * 0.3 + Math.sin(x * 2.9 + y * 2.13 + 4.2) * 0.2;
+const ease3 = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
+const V2 = THREE.Vector2;
 
-  const hp = new URLSearchParams(location.hash.slice(1));
-  const sent = (hp.get('m') || '').trim().slice(0, 32);
-  let message = sent || 'Merry Christmas';
-  if (sent) { $('eyebrow').textContent = 'Someone sent you candles'; }
+// ---------- renderer and scene: a bright studio with window light ----------
+const cvs = $('c');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, powerPreference: 'high-performance' }); }
+catch (e) { $('hint').textContent = 'This page needs WebGL. Try another browser.'; throw e; }
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.1;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
 
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const n2 = (x, y) => Math.sin(x * 1.7 + y * 0.9) * 0.5 + Math.sin(x * 0.63 - y * 1.31 + 1.7) * 0.3 + Math.sin(x * 2.9 + y * 2.13 + 4.2) * 0.2;
+const BG = new THREE.Color(0xeceaf2);
+const scene = new THREE.Scene();
+scene.background = BG;
+scene.fog = new THREE.Fog(BG, 24, 60);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.22;
 
-  function sprite(r, stops) {
-    const c = document.createElement('canvas'); c.width = c.height = r * 2;
-    const g = c.getContext('2d'); const gr = g.createRadialGradient(r, r, 0, r, r, r);
-    for (const [o, col] of stops) gr.addColorStop(o, col);
-    g.fillStyle = gr; g.fillRect(0, 0, r * 2, r * 2); return c;
-  }
-  const SMOKE = sprite(32, [[0, 'rgba(222,224,255,1)'], [0.35, 'rgba(169,175,255,0.42)'], [1, 'rgba(169,175,255,0)']]);
-  const HALO = sprite(128, [[0, 'rgba(196,200,255,0.55)'], [0.22, 'rgba(169,175,255,0.2)'], [0.6, 'rgba(59,68,224,0.07)'], [1, 'rgba(59,68,224,0)']]);
-  const SPARK = sprite(16, [[0, 'rgba(255,255,255,1)'], [0.4, 'rgba(200,205,255,0.6)'], [1, 'rgba(169,175,255,0)']]);
+const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 120);
 
-  // ---------- layout ----------
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    for (const c of [cvs, scene]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    layout();
-  }
-  function layout() {
-    y0 = H * 0.74;
-    const narrow = W < 640;
-    const hs = narrow ? [1.25, 1.75, 1.05] : [0.95, 1.4, 1.85, 1.25, 0.85];
-    u = Math.min(W / (hs.length * 2.5), H * 0.078, 66);
-    const gap = u * 1.9, total = gap * (hs.length - 1);
-    const old = candles;
-    candles = hs.map((k, i) => Object.assign(old[i] || {
-      heat: 1, lit: true, ign: 1, lean: 0, leanV: 0, ember: 0, smokeT: 0, acc: 0, lighting: 0,
-      seed: Math.random() * 100, th: 0.14 + Math.random() * 0.3, k: 0.8 + Math.random() * 0.45, burn: 0.7 + Math.random() * 0.6
-    }, { x: W / 2 - total / 2 + i * gap, w: u, h: u * 2.35 * k, base: y0,
-         dir: hs.length > 1 ? (i - (hs.length - 1) / 2) / ((hs.length - 1) / 2) : 0 }));
-    buildText();
-  }
+// seamless studio sweep: floor that curves up into the wall
+function sweepGeometry() {
+  const prof = [];
+  for (let i = 0; i <= 20; i++) prof.push([12 - i * (15 / 20), 0]);
+  for (let i = 1; i <= 28; i++) { const q = (i / 28) * Math.PI / 2; prof.push([-3 - Math.sin(q) * 4.5, 4.5 - Math.cos(q) * 4.5]); }
+  for (let i = 1; i <= 10; i++) prof.push([-7.5, 4.5 + i * 2]);
+  const X = 40, pos = [], idx = [];
+  for (const [z, y] of prof) pos.push(-X, y, z, X, y, z);
+  for (let j = 0; j < prof.length - 1; j++) { const a = j * 2, b = a + 1, c = a + 2, d = a + 3; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+const sweep = new THREE.Mesh(sweepGeometry(), new THREE.MeshStandardMaterial({ color: 0xf2f1f7, roughness: 0.94 }));
+sweep.receiveShadow = true; scene.add(sweep);
 
-  // ---------- text points for the smoke ----------
-  function buildText() {
-    const oc = document.createElement('canvas'); oc.width = Math.max(1, W | 0); oc.height = Math.max(1, H | 0);
-    const g = oc.getContext('2d');
-    const font = s => `600 ${s}px Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif`;
-    const ls = s => { if ('letterSpacing' in g) g.letterSpacing = (-0.04 * s).toFixed(2) + 'px'; };
-    let fs = Math.min(W * (W < 640 ? 0.15 : 0.115), H * 0.13, 128);
-    g.font = font(fs); ls(fs);
-    let lines = [message];
-    if (g.measureText(message).width > W * 0.86) {
-      const words = message.split(/\s+/); let best = null;
-      for (let i = 1; i < words.length; i++) {
-        const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
-        const m = Math.max(g.measureText(a).width, g.measureText(b).width);
-        if (!best || m < best.m) best = { a, b, m };
-      }
-      if (best) lines = [best.a, best.b];
+// stone plinth with soft rounded edges
+const PH = 0.22;
+function plinthGeometry(Rp) {
+  const e = 0.035, pts = [new V2(0.0001, 0)];
+  for (let i = 0; i <= 6; i++) { const q = i / 6 * Math.PI / 2; pts.push(new V2(Rp - e + Math.sin(q) * e, e - Math.cos(q) * e)); }
+  for (let i = 0; i <= 6; i++) { const q = i / 6 * Math.PI / 2; pts.push(new V2(Rp - e + Math.cos(q) * e, PH - e + Math.sin(q) * e)); }
+  pts.push(new V2(0.0001, PH));
+  return new THREE.LatheGeometry(pts, 160);
+}
+const plinthMat = new THREE.MeshPhysicalMaterial({ color: 0xe8e9fb, roughness: 0.28, clearcoat: 0.8, clearcoatRoughness: 0.18 });
+let plinth = null;
+
+// window light from the front left: light through panes, soft long shadows
+function windowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#8d8d99'; g.fillRect(0, 0, 512, 512);
+  g.filter = 'blur(16px)'; g.fillStyle = '#ffffff';
+  const m = 22, x0 = 40, y0 = 30, w = 432, h = 452, cw = (w - m) / 2, ch = (h - m * 2) / 3;
+  for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) g.fillRect(x0 + i * (cw + m), y0 + j * (ch + m), cw, ch);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const key = new THREE.SpotLight(0xffffff, 2.6, 0, 0.6, 0.6, 0);
+key.position.set(-7, 9.5, 8); key.target.position.set(0.8, 0.6, -1.8);
+key.map = windowTexture();
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 14; key.shadow.blurSamples = 24;
+key.shadow.bias = -0.0003; key.shadow.camera.near = 6; key.shadow.camera.far = 40;
+scene.add(key, key.target);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xc9c8da, 0.5); scene.add(hemi);
+const back = new THREE.DirectionalLight(0xe9eaff, 0.45); back.position.set(3, 4, -6); scene.add(back);
+
+// ---------- materials ----------
+function waxMaterial(u) {
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xfbfbfb, roughness: 0.38, sheen: 0.2, sheenRoughness: 0.5,
+    sheenColor: new THREE.Color(0xc9ccff), clearcoat: 0.3, clearcoatRoughness: 0.35 });
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vY;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position.y;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vY;\nuniform float uGlow;\nuniform float uTop;\nuniform vec3 uTint;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat sss = smoothstep(uTop - 0.6, uTop, vY);\ntotalEmissiveRadiance += uTint * uGlow * (pow(sss, 3.0) * 0.12 + pow(sss, 12.0) * 0.6);');
+  };
+  m.customProgramCacheKey = () => 'wax';
+  return m;
+}
+
+const flameVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+const flameFS = `
+uniform float uTime, uLean, uLife, uVis, uSeed, uBlow;
+varying vec2 vUv;
+void main(){
+  vec2 p = (vUv - vec2(0.5, 0.15)) * vec2(1.4, 1.5);
+  float amp = 0.55 + 1.6 * uBlow;
+  float fl = (sin(uTime*13.0+uSeed)*0.5 + sin(uTime*7.3+uSeed*2.0)*0.3 + sin(uTime*23.1+uSeed*3.0)*0.2) * amp;
+  float sway = sin(uTime*2.1+uSeed)*0.6 + sin(uTime*5.3+uSeed*1.7)*0.4*(0.4+uBlow);
+  float al = min(1.0, abs(uLean));
+  float L = 0.58 * uLife * (0.92 + 0.1*fl) * (1.0 - 0.3*al) * (1.0 - 0.25*uBlow*(1.0-al));
+  float Rr = 0.085 * (0.95 + 0.06*sin(uTime*17.7+uSeed*5.0)*amp) * (0.55 + 0.45*uLife);
+  float yN = p.y / max(L, 1e-3);
+  float yc = clamp(yN, 0.0, 1.0);
+  float bend = uLean * L * 0.95 * pow(yc, 1.6) + sway * 0.06 * L * yc * yc + uLean * Rr * 0.6;
+  float x = p.x - bend;
+  float w = yN < 0.22 ? Rr * sqrt(max(0.0, 1.0 - pow((0.22 - yN) / 0.34, 2.0))) : Rr * pow(max(0.0, 1.0 - (yN - 0.22) / 0.78), 1.2);
+  float q = abs(x) / max(w, 1e-4);
+  float inY = step(-0.12, yN) * step(yN, 1.0);
+  float body = (1.0 - smoothstep(0.45, 1.0, q)) * inY * (1.0 - smoothstep(0.7, 1.0, yN));
+  float core = (1.0 - smoothstep(0.12, 0.6, q)) * inY * smoothstep(0.02, 0.18, yN) * (1.0 - smoothstep(0.35, 0.72, yN));
+  float base = (1.0 - smoothstep(0.3, 1.0, q)) * inY * (1.0 - smoothstep(-0.05, 0.3, yN));
+  vec3 col = mix(vec3(0.42, 0.47, 1.0), vec3(0.9, 0.92, 1.0), smoothstep(0.35, 0.9, yN)) * body * 1.5;
+  col += vec3(0.08, 0.11, 0.9) * base * 1.6;
+  col += vec3(1.0) * core * 6.0;
+  float a = clamp(body * 0.85 + base * 0.9 + core, 0.0, 1.0);
+  vec2 hc = p - vec2(bend * 0.6, L * 0.42);
+  float hd = length(hc * vec2(1.1, 0.8));
+  float halo = (exp(-hd*hd/0.02) * 0.5 + exp(-hd*7.0) * 0.16) * (0.86 + 0.14*fl) * (0.4 + 0.6*uLife);
+  col += vec3(0.62, 0.66, 1.0) * halo * 0.55;
+  gl_FragColor = vec4(col, a) * uVis;
+}`;
+const flameGeo = new THREE.PlaneGeometry(1.4, 1.5); flameGeo.translate(0, 0.525, 0);
+function flameMaterial() {
+  return new THREE.ShaderMaterial({ vertexShader: flameVS, fragmentShader: flameFS, transparent: true, depthWrite: false,
+    blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+    uniforms: { uTime: { value: 0 }, uLean: { value: 0 }, uLife: { value: 1 }, uVis: { value: 1 }, uSeed: { value: 0 }, uBlow: { value: 0 } } });
+}
+
+function candleGeometry(r, h, seed) {
+  const pts = [new V2(0.0001, 0), new V2(r * 0.985, 0), new V2(r, 0.012)];
+  const top = h - 0.05;
+  for (let i = 1; i <= 30; i++) pts.push(new V2(r, 0.012 + (top - 0.012) * i / 30));
+  pts.push(new V2(r * 0.995, h - 0.02), new V2(r * 0.965, h), new V2(r * 0.9, h - 0.006),
+    new V2(r * 0.7, h - 0.032), new V2(r * 0.38, h - 0.05), new V2(0.0001, h - 0.056));
+  const g = new THREE.LatheGeometry(pts, 96);
+  const p = g.attributes.position;
+  const drips = [];
+  for (let k = 0; k < 5; k++) drips.push({ a: seed * 7.3 + k * 1.37 + Math.sin(seed * 3 + k) * 0.4, len: 0.1 + ((Math.sin(seed * 13.1 + k * 3.7) + 1) / 2) * 0.32, w: 0.006 + ((Math.sin(seed * 5.7 + k) + 1) / 2) * 0.01 });
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i), rr = Math.hypot(x, z);
+    if (rr < r * 0.85) continue;
+    const a = Math.atan2(x, z);
+    let d = 0;
+    for (const dr of drips) {
+      const da = Math.atan2(Math.sin(a - dr.a), Math.cos(a - dr.a));
+      const wgt = Math.exp(-da * da / dr.w);
+      const yy = (h - y) / dr.len;
+      if (yy >= -0.05 && yy < 1.12) d += wgt * 0.014 * (yy < 0.9 ? 1 : Math.max(0, 1 - (yy - 0.9) / 0.22)) * (0.75 + 0.25 * Math.sqrt(Math.max(0, 1 - yy)));
     }
-    const maxw = Math.max(...lines.map(l => g.measureText(l).width));
-    if (maxw > W * 0.9) { fs *= (W * 0.9) / maxw; g.font = font(fs); ls(fs); }
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const flameTop = Math.min(...candles.map(c => c.base - c.h)) - u * 1.9;
-    const lh = fs * 1.06;
-    const cy = clamp(flameTop * 0.52, fs * 0.8 + 40, flameTop - lh * lines.length * 0.5);
-    lines.forEach((l, i) => g.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
-    const tEl = $('title'); tEl.style.setProperty('--ty', cy + 'px'); tEl.style.setProperty('--fs', Math.min(fs * 0.92, 96) + 'px');
-    const d = g.getImageData(0, 0, oc.width, oc.height).data;
-    const step = Math.max(2, Math.round(fs / 27));
-    const pts = [];
-    for (let y = 0; y < oc.height; y += step) for (let x = 0; x < oc.width; x += step) {
-      if (d[(y * oc.width + x) * 4 + 3] > 140) pts.push([x + (Math.random() - 0.5) * step * 0.7, y + (Math.random() - 0.5) * step * 0.7]);
-    }
-    for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
-    textPts = pts.slice(0, reduce ? 900 : (W < 640 ? 1500 : 2800));
+    if (y > h - 0.04) d += Math.sin(a * 5 + seed) * 0.003 - 0.002;
+    const sc = (rr + d) / rr; p.setX(i, x * sc); p.setZ(i, z * sc);
   }
+  g.computeVertexNormals();
+  return g;
+}
+const wickGeo = new THREE.CylinderGeometry(0.008, 0.011, 0.11, 8); wickGeo.translate(0, 0.055, 0);
+const wickMat = new THREE.MeshStandardMaterial({ color: 0x17171d, roughness: 0.9 });
+const emberGeo = new THREE.SphereGeometry(0.014, 10, 8);
 
-  // ---------- mic ----------
-  async function startMic() {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-      const ac = new (window.AudioContext || window.webkitAudioContext)();
-      await ac.resume();
-      const an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
-      ac.createMediaStreamSource(stream).connect(an);
-      mic = { an, buf: new Float32Array(an.fftSize), floor: 0.01, start: performance.now() };
-      $('micBtn').classList.add('gone');
-      $('hint').textContent = 'Blow.';
-      $('small').textContent = 'Blow harder to get them all. The sound stays in your browser.';
-    } catch (e) {
-      $('micBtn').classList.add('gone');
-      $('hint').textContent = 'No mic. Hold the space bar or the screen to blow.';
-    }
-  }
-  function readMic() {
-    if (!mic) return 0;
-    mic.an.getFloatTimeDomainData(mic.buf);
-    let s = 0; for (let i = 0; i < mic.buf.length; i++) s += mic.buf[i] * mic.buf[i];
-    const rms = Math.sqrt(s / mic.buf.length);
-    if (performance.now() - mic.start < 1200) mic.floor = Math.max(0.003, mic.floor * 0.85 + rms * 0.15);
-    else if (rms < mic.floor * 1.4) mic.floor = mic.floor * 0.995 + rms * 0.005;
-    return clamp((rms - Math.max(mic.floor * 2.4, 0.018)) / 0.15, 0, 1);
-  }
+// ---------- smoke particles: soft points, coloured, normal blending ----------
+const MAXP = 9000;
+const pPos = new Float32Array(MAXP * 3), pSize = new Float32Array(MAXP), pAlpha = new Float32Array(MAXP), pCol = new Float32Array(MAXP * 3);
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3).setUsage(THREE.DynamicDrawUsage));
+pGeo.setAttribute('aSize', new THREE.BufferAttribute(pSize, 1).setUsage(THREE.DynamicDrawUsage));
+pGeo.setAttribute('aAlpha', new THREE.BufferAttribute(pAlpha, 1).setUsage(THREE.DynamicDrawUsage));
+pGeo.setAttribute('aCol', new THREE.BufferAttribute(pCol, 3).setUsage(THREE.DynamicDrawUsage));
+const pMat = new THREE.ShaderMaterial({
+  uniforms: { uScale: { value: 500 } },
+  vertexShader: `attribute float aSize; attribute float aAlpha; attribute vec3 aCol; varying float vA; varying vec3 vC; uniform float uScale;
+    void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = max(1.0, aSize * uScale / -mv.z); vA = aAlpha; vC = aCol; }`,
+  fragmentShader: `varying float vA; varying vec3 vC;
+    void main(){ vec2 c = gl_PointCoord - 0.5; float d = length(c) * 2.0; float a = exp(-d*d*3.2) * (1.0 - smoothstep(0.8, 1.0, d)) * min(vA, 1.0);
+      gl_FragColor = vec4(vC * a * max(vA, 1.0), a); }`,
+  transparent: true, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
+const points = new THREE.Points(pGeo, pMat); points.frustumCulled = false; points.renderOrder = 5; scene.add(points);
+// colours in linear light: lavender #A9AFFF to blue #3B44E0, grey smoke for the wisps
+const LAV = [0.396, 0.428, 1.0], BLU = [0.044, 0.058, 0.745], SMK = [0.3, 0.31, 0.42];
 
-  // ---------- smoke ----------
-  function puff(c) {
-    const n = reduce ? 14 : 44, wy = c.base - c.h - c.w * 0.32;
-    for (let i = 0; i < n; i++) parts.push({ mode: 'wisp', x: c.x + (Math.random() - 0.5) * 4, y: wy,
-      vx: (Math.random() - 0.5) * 40 + c.lean * 60, vy: -25 - Math.random() * 55, age: 0, life: 1.1 + Math.random() * 1.2,
-      size: 1.2 + Math.random() * 2, a: 0.6 });
-  }
-  function emitWisp(c, dt) {
-    const rate = (reduce ? 35 : 120) * clamp(c.smokeT / 2.6, 0, 1);
-    c.acc += rate * dt;
-    const wy = c.base - c.h - c.w * 0.32;
-    while (c.acc >= 1) { c.acc -= 1;
-      parts.push({ mode: 'wisp', x: c.x + (Math.random() - 0.5) * 1.6, y: wy, vx: (Math.random() - 0.5) * 6,
-        vy: -26 - Math.random() * 22, age: 0, life: 2.2 + Math.random() * 1.8, size: 0.8 + Math.random() * 0.5, a: 0.5 + Math.random() * 0.3 });
-    }
-  }
-  function spawnText() {
-    const srcs = candles.map(c => ({ x: c.x, y: c.base - c.h - c.w * 0.32 }));
-    for (let i = 0; i < textPts.length; i++) {
-      const s = srcs[i % srcs.length], [tx, ty] = textPts[i];
-      parts.push({ mode: 'text', x: s.x + (Math.random() - 0.5) * 6, y: s.y, vx: (Math.random() - 0.5) * 14, vy: -18 - Math.random() * 30,
-        tx, ty, ph: Math.random() * 6.28, delay: 0.35 + Math.random() * 0.9, age: 0, size: 1.5 + Math.random() * 1.9, a: 0, big: Math.random() < 0.65 });
-    }
-  }
-  function releaseText() {
-    released = true;
-    for (const p of parts) if (p.mode === 'text') { p.mode = 'free'; p.vy = -8 - Math.random() * 22; p.vx += (Math.random() - 0.5) * 12; p.age = 0; }
-  }
+// ---------- post: bloom on the flames only, a little grain ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.5, 1.35);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const grade = new ShaderPass({
+  uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+    void main(){
+      vec2 c = vUv - 0.5; vec2 off = c * dot(c, c) * 0.012;
+      vec3 col = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
+      float vig = 1.0 - smoothstep(0.4, 1.05, length(c * vec2(1.0, 0.92)) * 1.25);
+      col *= mix(0.84, 1.0, vig);
+      col += (hash(floor(vUv * uRes / 1.5) + fract(uTime * 7.31) * 113.0) - 0.5) * 0.026;
+      gl_FragColor = vec4(col, 1.0);
+    }` });
+composer.addPass(grade);
 
-  // ---------- lighting ----------
-  function relightAll() {
-    let i = 0;
-    for (const c of candles) if (!c.lit && c.lighting <= 0) c.lighting = 0.12 + (i++) * 0.2;
-    if (!released) releaseText();
-    state = 'lit'; writeT = 0;
-    $('ui').classList.remove('hidden'); $('top').classList.remove('hidden'); $('title').classList.remove('out');
-    $('h1').textContent = 'Make a wish.';
-    $('hint').textContent = mic ? 'Blow.' : 'Hold the space bar or the screen to blow.';
-  }
-  function spark(c) {
-    const wy = c.base - c.h - c.w * 0.32;
-    for (let i = 0; i < 10; i++) parts.push({ mode: 'spark', x: c.x, y: wy, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 80, age: 0, life: 0.35 + Math.random() * 0.3, size: 1, a: 1 });
-  }
+// ---------- state ----------
+let W = 0, H = 0, DPR = 1, narrow = false, S = 0.01;
+const R = 0.25;
+let candles = [], parts = [], textPts = [];
+let t = 0, last = performance.now(), introT = 0;
+let blow = 0, hold = false, holdAmt = 0, downT = 0;
+let mic = null;
+let state = 'lit';           // lit -> writing -> done -> (tap) lit
+let writeT = 0, released = false;
+let litSmooth = 1, glow = 0;
+let pxs = 0, pys = 0, pxT = 0, pyT = 0;
+let textMinX = -1, textMaxX = 1;
+const basePose = { d: 13, yc: 1, Vis: 6 };
+const tmpV = new THREE.Vector3(), camTarget = new THREE.Vector3();
 
-  // ---------- input ----------
-  $('micBtn').addEventListener('click', e => { e.stopPropagation(); startMic(); });
-  cvs.addEventListener('pointerdown', e => { downT = performance.now(); hold = true; });
-  addEventListener('pointerup', e => {
-    if (!hold) return; hold = false;
-    if (performance.now() - downT < 260) tap(e.clientX, e.clientY);
+const hp = new URLSearchParams(location.hash.slice(1));
+const sent = (hp.get('m') || '').trim().slice(0, 32);
+let message = sent || 'Merry Christmas';
+if (sent) { $('eyebrow').textContent = 'Someone sent you candles'; }
+
+// ---------- layout ----------
+function makeCandles(hs) {
+  for (const c of candles) scene.remove(c.group, c.flame, c.light);
+  if (plinth) scene.remove(plinth);
+  const gap = narrow ? 0.82 : 0.78;
+  const zs = narrow ? [0.12, -0.14, 0.08] : [0.1, -0.12, -0.24, -0.06, 0.14];
+  const Rp = ((hs.length - 1) * gap) / 2 + R + (narrow ? 0.42 : 0.5);
+  plinth = new THREE.Mesh(plinthGeometry(Rp), plinthMat); plinth.castShadow = plinth.receiveShadow = true; plinth.position.z = -0.05;
+  scene.add(plinth);
+  candles = hs.map((k, i) => {
+    const h = k * 1.05, seed = Math.random() * 10;
+    const u = { uGlow: { value: 1 }, uTop: { value: h }, uTint: { value: new THREE.Color(0.62, 0.65, 1.0) } };
+    const body = new THREE.Mesh(candleGeometry(R, h, seed), waxMaterial(u));
+    body.castShadow = true; body.receiveShadow = true;
+    const group = new THREE.Group(); group.add(body);
+    const wick = new THREE.Mesh(wickGeo, wickMat); wick.position.y = h - 0.055; wick.castShadow = true; group.add(wick);
+    const ember = new THREE.Mesh(emberGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })); ember.visible = false; group.add(ember);
+    const x = (i - (hs.length - 1) / 2) * gap, z = zs[i] || 0;
+    group.position.set(x, PH, z); group.rotation.y = Math.PI + (Math.random() - 0.5) * 0.6;
+    const flame = new THREE.Mesh(flameGeo, flameMaterial()); flame.renderOrder = 3;
+    flame.material.uniforms.uSeed.value = seed * 10;
+    const light = new THREE.PointLight(0xc6caff, 1, 0, 2);
+    scene.add(group, flame, light);
+    return { k, h, x, z, seed, u, group, wick, ember, flame, light,
+      heat: 1, lit: true, ign: 1, lean: 0, leanV: 0, emberV: 0, smokeT: 0, acc: 0, lighting: 0,
+      th: 0.14 + Math.random() * 0.3, kk: 0.8 + Math.random() * 0.45, burn: 0.7 + Math.random() * 0.6,
+      dir: hs.length > 1 ? (i - (hs.length - 1) / 2) / ((hs.length - 1) / 2) : 0, fx: 0, fy: 0, sx: 0, sy: 0 };
   });
-  addEventListener('pointercancel', () => { hold = false; });
-  addEventListener('keydown', e => {
-    if (e.target.tagName === 'INPUT') return;
-    if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) { hold = true; downT = performance.now() - 200; } }
-    if (e.key === 'r') relightAll();
-    if (e.key === 'h') { $('ui').classList.toggle('gone'); $('top').classList.toggle('gone'); }
-    if (e.key === 'd') $('meter').classList.toggle('gone');
-  });
-  addEventListener('keyup', e => { if (e.code === 'Space') hold = false; });
-  function tap(x, y) {
-    if (state === 'writing') return;
-    const outs = candles.filter(c => !c.lit && c.lighting <= 0);
-    if (!outs.length) return;
-    if (state === 'done') return relightAll();
-    let best = null, bd = 1e9;
-    for (const c of outs) { const d = Math.hypot(c.x - x, (c.base - c.h * 0.5) - y); if (d < bd) { bd = d; best = c; } }
-    if (best && bd < u * 2.2) best.lighting = 0.01;
+  const ext = 4.5;
+  Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext });
+}
+
+function setBasePose() {
+  const maxH = Math.max(...candles.map(c => c.h));
+  const n = candles.length, gap = narrow ? 0.82 : 0.78;
+  const spanW = (n - 1) * gap + 2 * R + (narrow ? 1.5 : 2.4);
+  const top = PH + maxH + 0.55 + (narrow ? 1.55 : 1.3);
+  const baseF = narrow ? 0.68 : 0.76;
+  const Vis = Math.max(top / (baseF - 0.08), spanW / camera.aspect);
+  const yc = (baseF - 0.5) * Vis;
+  const d = Vis / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  Object.assign(basePose, { d, yc, Vis });
+  S = Vis / H;
+  scene.fog.near = d + 12; scene.fog.far = d + 45;
+  placeCamera(0, 1, true);
+}
+
+function placeCamera(time, intro, still) {
+  const { d, yc, Vis } = basePose;
+  const dd = d * (1 + 0.05 * (1 - intro));
+  const dx = still || reduce ? 0 : Math.sin(time * 0.11) * 0.03 * Vis + pxs * 0.05 * Vis;
+  const dy = still || reduce ? 0 : Math.sin(time * 0.07 + 1) * 0.01 * Vis - pys * 0.025 * Vis;
+  camera.position.set(dx, yc + dd * 0.15 + dy, dd);
+  camTarget.set(dx * 0.35, yc, 0);
+  camera.lookAt(camTarget);
+  camera.updateMatrixWorld();
+}
+
+function toScreen(x, y, z) {
+  tmpV.set(x, y, z).project(camera);
+  return [(tmpV.x + 1) / 2 * W, (1 - tmpV.y) / 2 * H];
+}
+function screenToWorldY(sy) {
+  const ndc = new THREE.Vector3(0, 1 - 2 * sy / H, 0.5).unproject(camera);
+  const dir = ndc.sub(camera.position).normalize();
+  const k = -camera.position.z / dir.z;
+  return camera.position.y + dir.y * k;
+}
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  const wasNarrow = narrow; narrow = W < 640;
+  DPR = Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75);
+  renderer.setPixelRatio(DPR); renderer.setSize(W, H, false);
+  composer.setPixelRatio(DPR); composer.setSize(W, H);
+  camera.fov = narrow ? 30 : 26; camera.aspect = W / H; camera.updateProjectionMatrix();
+  grade.uniforms.uRes.value.set(W * DPR, H * DPR);
+  if (!candles.length || wasNarrow !== narrow) {
+    makeCandles(narrow ? [1.1, 1.5, 0.95] : [0.95, 1.4, 1.85, 1.25, 0.85]);
+    if (state !== 'lit') {   // new candles come in lit, so start the story again
+      parts = []; state = 'lit'; writeT = 0; released = false;
+      $('ui').classList.remove('hidden'); $('top').classList.remove('hidden'); $('title').classList.remove('out');
+      $('h1').textContent = 'Make a wish.';
+    }
   }
+  setBasePose();
+  pMat.uniforms.uScale.value = H * DPR / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  buildText();
+}
 
-  // share
-  $('sendBtn').addEventListener('click', e => { e.stopPropagation(); $('sheet').classList.remove('hidden'); setTimeout(() => $('msg').focus(), 50); });
-  $('closeBtn').addEventListener('click', () => $('sheet').classList.add('hidden'));
-  $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').classList.add('hidden'); });
-  $('copyBtn').addEventListener('click', async () => {
-    const m = ($('msg').value || '').trim().slice(0, 32) || 'Merry Christmas';
-    const link = location.href.split('#')[0] + '#m=' + encodeURIComponent(m);
-    try {
-      if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title: 'Blow out the candles', url: link }); }
-      else { await navigator.clipboard.writeText(link); }
-      $('copied').textContent = 'Link copied. Send it to someone.';
-    } catch (e) { $('copied').textContent = link; }
-  });
+// ---------- text points for the smoke ----------
+let textWY = 3;
+function buildText() {
+  placeCamera(0, 1, true);
+  const oc = document.createElement('canvas'); oc.width = Math.max(1, W | 0); oc.height = Math.max(1, H | 0);
+  const g = oc.getContext('2d');
+  const font = s => `600 ${s}px Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif`;
+  const ls = s => { if ('letterSpacing' in g) g.letterSpacing = (-0.04 * s).toFixed(2) + 'px'; };
+  let fs = Math.min(W * (narrow ? 0.15 : 0.11), H * 0.12, 124);
+  g.font = font(fs); ls(fs);
+  let lines = [message];
+  if (g.measureText(message).width > W * 0.86) {
+    const words = message.split(/\s+/); let best = null;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+      const m = Math.max(g.measureText(a).width, g.measureText(b).width);
+      if (!best || m < best.m) best = { a, b, m };
+    }
+    if (best) lines = [best.a, best.b];
+  }
+  const maxw = Math.max(...lines.map(l => g.measureText(l).width));
+  if (maxw > W * 0.9) { fs *= (W * 0.9) / maxw; g.font = font(fs); ls(fs); }
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const tall = candles.reduce((a, c) => c.h > a.h ? c : a, candles[0]);
+  const flameTop = toScreen(tall.x, PH + tall.h + 0.62, tall.z)[1];
+  const lh = fs * 1.06;
+  const cy = clamp(flameTop * 0.5, fs * 0.8 + 50, flameTop - lh * lines.length * 0.5 - 10);
+  lines.forEach((l, i) => g.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
+  const tEl = $('title'); tEl.style.setProperty('--ty', cy + 'px'); tEl.style.setProperty('--fs', Math.min(fs * 0.9, 84) + 'px');
+  textWY = screenToWorldY(cy);
+  const Yc = -textWY / S;
+  const d = g.getImageData(0, 0, oc.width, oc.height).data;
+  const step = Math.max(2, Math.round(fs / 27));
+  const pts = [];
+  for (let y = 0; y < oc.height; y += step) for (let x = 0; x < oc.width; x += step) {
+    if (d[(y * oc.width + x) * 4 + 3] > 140) pts.push([x - W / 2 + (Math.random() - 0.5) * step * 0.7, Yc + (y - cy) + (Math.random() - 0.5) * step * 0.7]);
+  }
+  for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
+  textPts = pts.slice(0, reduce ? 900 : (narrow ? 1600 : 3000));
+  textMinX = -maxw / 2; textMaxX = maxw / 2;
+}
 
-  // ---------- drawing ----------
-  const AURA = [[0.08, 0.14, 0.46, 0.42, '76,58,180'], [0.94, 0.26, 0.42, 0.38, '30,84,170'], [0.78, 0.92, 0.5, 0.44, '118,44,112'], [0.2, 0.86, 0.46, 0.4, '18,112,116'], [0.5, 0.62, 0.38, 0.3, '169,175,255']];
-  const rgb = (r, g, b, k) => `rgb(${(r * k) | 0},${(g * k) | 0},${(b * k) | 0})`;
+// ---------- mic ----------
+async function startMic() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const ac = new (window.AudioContext || window.webkitAudioContext)();
+    await ac.resume();
+    const an = ac.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0;
+    ac.createMediaStreamSource(stream).connect(an);
+    mic = { an, buf: new Float32Array(an.fftSize), floor: 0.01, start: performance.now() };
+    $('micBtn').classList.add('gone');
+    $('hint').textContent = 'Blow.';
+    $('small').textContent = 'Blow harder to get them all. The sound stays in your browser.';
+  } catch (e) {
+    $('micBtn').classList.add('gone');
+    $('hint').textContent = 'No mic. Hold the space bar or the screen to blow.';
+  }
+}
+function readMic() {
+  if (!mic) return 0;
+  mic.an.getFloatTimeDomainData(mic.buf);
+  let s = 0; for (let i = 0; i < mic.buf.length; i++) s += mic.buf[i] * mic.buf[i];
+  const rms = Math.sqrt(s / mic.buf.length);
+  if (performance.now() - mic.start < 1200) mic.floor = Math.max(0.003, mic.floor * 0.85 + rms * 0.15);
+  else if (rms < mic.floor * 1.4) mic.floor = mic.floor * 0.995 + rms * 0.005;
+  return clamp((rms - Math.max(mic.floor * 2.4, 0.018)) / 0.15, 0, 1);
+}
 
-  function drawCandle(g, c, flick, litFrac) {
-    const L = c.lit ? (0.78 + 0.22 * flick) * c.ign * (0.55 + 0.45 * c.heat) : c.ember * 0.25;
-    const b = clamp(0.16 + 0.34 * litFrac + L * 0.55, 0, 1);
-    const x0 = c.x - c.w / 2, top = c.base - c.h, rx = c.w / 2, ry = c.w * 0.13;
-    const body = new Path2D();
-    body.moveTo(x0, top); body.lineTo(x0, c.base);
-    body.ellipse(c.x, c.base, rx, ry, 0, Math.PI, 0, true);
-    body.lineTo(x0 + c.w, top);
-    body.ellipse(c.x, top, rx, ry, 0, 0, Math.PI, false);
-    body.closePath();
-    const hg = g.createLinearGradient(x0, 0, x0 + c.w, 0);
-    hg.addColorStop(0, rgb(120, 122, 158, b * 0.6)); hg.addColorStop(0.32, rgb(232, 232, 246, b));
-    hg.addColorStop(0.55, rgb(250, 250, 255, b)); hg.addColorStop(1, rgb(112, 114, 150, b * 0.5));
-    g.fillStyle = hg; g.fill(body);
-    const vg = g.createLinearGradient(0, top, 0, c.base);
-    vg.addColorStop(0, 'rgba(5,6,15,0)'); vg.addColorStop(1, 'rgba(5,6,15,0.6)');
-    g.fillStyle = vg; g.fill(body);
-    // light inside the wax near the flame
-    g.save(); g.clip(body); g.globalCompositeOperation = 'lighter';
-    const sg = g.createRadialGradient(c.x, top + c.w * 0.1, 0, c.x, top + c.w * 0.1, c.w * 1.3);
-    sg.addColorStop(0, `rgba(169,175,255,${0.42 * L})`); sg.addColorStop(1, 'rgba(169,175,255,0)');
-    g.fillStyle = sg; g.fillRect(x0 - 2, top - ry, c.w + 4, c.w * 1.6);
-    g.restore();
-    // top surface and the melted pool
-    g.beginPath(); g.ellipse(c.x, top, rx, ry, 0, 0, Math.PI * 2);
-    g.fillStyle = rgb(214, 214, 234, b); g.fill();
-    g.save(); g.globalCompositeOperation = 'lighter';
-    const pg = g.createRadialGradient(c.x, top, 0, c.x, top, rx * 0.95);
-    pg.addColorStop(0, `rgba(210,214,255,${0.75 * L})`); pg.addColorStop(1, 'rgba(169,175,255,0)');
-    g.fillStyle = pg; g.beginPath(); g.ellipse(c.x, top, rx * 0.95, ry * 0.95, 0, 0, Math.PI * 2); g.fill();
-    g.restore();
-    // wick
-    const tipx = c.x + c.lean * c.w * 0.12, tipy = top - c.w * 0.3;
-    g.strokeStyle = '#141420'; g.lineWidth = Math.max(1.4, c.w * 0.05); g.lineCap = 'round';
-    g.beginPath(); g.moveTo(c.x, top - ry * 0.1); g.quadraticCurveTo(c.x, tipy + c.w * 0.1, tipx, tipy); g.stroke();
-    if (c.ember > 0.01) {
-      g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = c.ember * 0.9;
-      const s = c.w * 0.22; g.drawImage(SPARK, tipx - s, tipy - s, s * 2, s * 2); g.restore();
+// ---------- smoke (simulated in screen pixels on the candle plane, y down) ----------
+function puff(c) {
+  const n = reduce ? 14 : 44;
+  for (let i = 0; i < n; i++) parts.push({ mode: 'wisp', x: c.fx + (Math.random() - 0.5) * 4, y: c.fy, z: c.z,
+    vx: (Math.random() - 0.5) * 40 + c.lean * 60, vy: -25 - Math.random() * 55, age: 0, life: 1.1 + Math.random() * 1.2,
+    size: 1.2 + Math.random() * 2, a: 0.6 });
+}
+function emitWisp(c, dt) {
+  const rate = (reduce ? 35 : 120) * clamp(c.smokeT / 2.6, 0, 1);
+  c.acc += rate * dt;
+  while (c.acc >= 1) { c.acc -= 1;
+    parts.push({ mode: 'wisp', x: c.fx + (Math.random() - 0.5) * 1.6, y: c.fy, z: c.z, vx: (Math.random() - 0.5) * 6,
+      vy: -26 - Math.random() * 22, age: 0, life: 2.2 + Math.random() * 1.8, size: 0.8 + Math.random() * 0.5, a: 0.5 + Math.random() * 0.3 });
+  }
+}
+function spawnText() {
+  for (let i = 0; i < textPts.length; i++) {
+    const c = candles[i % candles.length], [tx, ty] = textPts[i];
+    parts.push({ mode: 'text', x: c.fx + (Math.random() - 0.5) * 6, y: c.fy, z: c.z, tz: (Math.random() - 0.5) * 0.18,
+      vx: (Math.random() - 0.5) * 14, vy: -18 - Math.random() * 30,
+      tx, ty, ph: Math.random() * 6.28, delay: 0.35 + Math.random() * 0.9, age: 0, size: 1.5 + Math.random() * 1.9, a: 0, big: Math.random() < 0.72 });
+  }
+}
+function releaseText() {
+  released = true;
+  for (const p of parts) if (p.mode === 'text') { p.mode = 'free'; p.vy = -8 - Math.random() * 22; p.vx += (Math.random() - 0.5) * 12; p.age = 0; }
+}
+
+// ---------- lighting the candles ----------
+function relightAll() {
+  let i = 0;
+  for (const c of candles) if (!c.lit && c.lighting <= 0) c.lighting = 0.12 + (i++) * 0.2;
+  if (!released) releaseText();
+  state = 'lit'; writeT = 0;
+  $('ui').classList.remove('hidden'); $('top').classList.remove('hidden'); $('title').classList.remove('out');
+  $('h1').textContent = 'Make a wish.';
+  $('hint').textContent = mic ? 'Blow.' : 'Hold the space bar or the screen to blow.';
+}
+function spark(c) {
+  for (let i = 0; i < 12; i++) parts.push({ mode: 'spark', x: c.fx, y: c.fy, z: c.z, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 80, age: 0, life: 0.35 + Math.random() * 0.3, size: 1, a: 1 });
+}
+
+// ---------- input ----------
+$('micBtn').addEventListener('click', e => { e.stopPropagation(); startMic(); });
+cvs.addEventListener('pointerdown', e => { downT = performance.now(); hold = true; });
+addEventListener('pointerup', e => {
+  if (!hold) return; hold = false;
+  if (performance.now() - downT < 260) tap(e.clientX, e.clientY);
+});
+addEventListener('pointercancel', () => { hold = false; });
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { pxT = e.clientX / W - 0.5; pyT = e.clientY / H - 0.5; } });
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) { hold = true; downT = performance.now() - 200; } }
+  if (e.key === 'r') relightAll();
+  if (e.key === 'h') { $('ui').classList.toggle('gone'); $('top').classList.toggle('gone'); $('title').classList.toggle('gone'); }
+  if (e.key === 'd') $('meter').classList.toggle('gone');
+});
+addEventListener('keyup', e => { if (e.code === 'Space') hold = false; });
+function tap(x, y) {
+  if (state === 'writing') return;
+  const outs = candles.filter(c => !c.lit && c.lighting <= 0);
+  if (!outs.length) return;
+  if (state === 'done') return relightAll();
+  let best = null, bd = 1e9;
+  for (const c of outs) { const d = Math.hypot(c.sx - x, c.sy - y); if (d < bd) { bd = d; best = c; } }
+  if (best && bd < (2 * R / S) * 2.2) best.lighting = 0.01;
+}
+
+// share
+$('sendBtn').addEventListener('click', e => { e.stopPropagation(); $('sheet').classList.remove('hidden'); setTimeout(() => $('msg').focus(), 50); });
+$('closeBtn').addEventListener('click', () => $('sheet').classList.add('hidden'));
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').classList.add('hidden'); });
+$('copyBtn').addEventListener('click', async () => {
+  const m = ($('msg').value || '').trim().slice(0, 32) || 'Merry Christmas';
+  const link = location.href.split('#')[0] + '#m=' + encodeURIComponent(m);
+  try {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) { await navigator.share({ title: 'Blow out the candles', url: link }); }
+    else { await navigator.clipboard.writeText(link); }
+    $('copied').textContent = 'Link copied. Send it to someone.';
+  } catch (e) { $('copied').textContent = link; }
+});
+
+// ---------- loop ----------
+const camQ = new THREE.Quaternion();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+  introT = Math.min(1, introT + dt / 2.6);
+  const intro = reduce ? 1 : ease3(introT);
+
+  // input
+  if (hold && performance.now() - downT > 150) holdAmt = Math.min(0.85, holdAmt + dt * 2.6);
+  else holdAmt = Math.max(0, holdAmt - dt * 4);
+  const target = Math.max(readMic(), holdAmt, window.__blow || 0);
+  blow += (target - blow) * (target > blow ? 0.45 : 0.07);
+  if (!$('meter').classList.contains('gone')) $('meterFill').style.height = (blow * 100).toFixed(0) + '%';
+
+  // camera
+  pxs += (pxT - pxs) * Math.min(1, dt * 1.5); pys += (pyT - pys) * Math.min(1, dt * 1.5);
+  placeCamera(t, intro, false);
+  camQ.copy(camera.quaternion);
+
+  // candles
+  for (const c of candles) {
+    if (c.lighting > 0) { c.lighting -= dt; if (c.lighting <= 0) { c.lighting = 0; c.lit = true; c.heat = 1; c.ign = 0; c.smokeT = 0; c.emberV = 0; spark(c); } }
+    const d = c.dir === 0 ? 0.25 : c.dir;
+    const leanT = c.lit ? blow * c.kk * Math.sign(d) * (0.35 + 0.65 * Math.abs(d)) : 0;
+    c.leanV += (leanT - c.lean) * 70 * dt; c.leanV *= Math.exp(-10 * dt); c.lean += c.leanV * dt;
+    if (c.lit) {
+      c.ign = Math.min(1, c.ign + dt * 1.7);
+      if (blow > c.th) c.heat -= (blow - c.th) * dt * 2.3 * c.burn; else c.heat = Math.min(1, c.heat + dt * 0.55);
+      if (c.heat <= 0) { c.lit = false; c.heat = 0; c.emberV = 1; c.smokeT = 2.6; c.acc = 0; puff(c); }
+    } else {
+      c.emberV = Math.max(0, c.emberV - dt * 0.6);
+      if (c.smokeT > 0) { c.smokeT -= dt; emitWisp(c, dt); }
+    }
+  }
+  const litNow = candles.filter(c => c.lit).length;
+  litSmooth += (litNow / candles.length - litSmooth) * Math.min(1, dt * 3);
+  const glowT = state === 'writing' && !released ? clamp((writeT - 1) / 1.6, 0, 1) : 0;
+  glow += (glowT - glow) * Math.min(1, dt * 2);
+
+  // story
+  const lighting = candles.some(c => c.lighting > 0);
+  if (state === 'lit' && litNow === 0 && !lighting) {
+    state = 'writing'; writeT = 0; released = false; spawnText();
+    $('ui').classList.add('hidden'); $('top').classList.add('hidden'); $('title').classList.add('out');
+  }
+  if (state === 'writing') {
+    writeT += dt;
+    if (writeT > 9 && !released) releaseText();
+    if (writeT > 10.6) {
+      state = 'done';
+      $('ui').classList.remove('hidden'); $('top').classList.remove('hidden');
+      $('h1').textContent = 'Make another wish.'; $('eyebrow').textContent = 'Blow out the candles'; $('title').classList.remove('out');
+      $('hint').textContent = 'Tap to light them again.';
+      $('small').textContent = 'Send someone candles. When they blow them out, the smoke writes your words.';
+      $('sendBtn').classList.remove('gone');
     }
   }
 
-  function flamePath(g, tipX, tipY, bx, by, r, h) {
-    g.beginPath();
-    g.moveTo(tipX, tipY);
-    g.bezierCurveTo(tipX + r * 0.12, tipY + h * 0.32, bx + r * 1.08, by - h * 0.34, bx + r, by);
-    g.arc(bx, by, r, 0, Math.PI, false);
-    g.bezierCurveTo(bx - r * 1.08, by - h * 0.34, tipX - r * 0.12, tipY + h * 0.32, tipX, tipY);
-    g.closePath();
-  }
-
-  function drawFlame(g, c, flick, flick2, sway) {
-    if (!c.lit || c.ign <= 0) return;
-    const top = c.base - c.h, wickTop = top - c.w * 0.3;
-    const ln = clamp(c.lean, -1.4, 1.4), al = Math.min(1, Math.abs(ln));
+  // update the 3D candles
+  for (const c of candles) {
+    const s = c.seed * 10, amp = 0.55 + 1.6 * blow;
+    const flick = clamp((Math.sin(t * 13 + s) * 0.5 + Math.sin(t * 7.3 + s * 2) * 0.3 + Math.sin(t * 23.1 + s * 3) * 0.2) * amp, -1, 1);
     const life = c.ign * (0.45 + 0.55 * c.heat);
-    const fh = c.w * 1.42 * (0.9 + 0.12 * flick) * life * (1 - 0.3 * al) * (1 - 0.25 * blow * (1 - al));
-    const r = c.w * 0.2 * (0.95 + 0.06 * flick2) * (0.55 + 0.45 * c.ign);
-    const bx = c.x + ln * r * 0.9, by = wickTop - r * 0.05;
-    const tipX = bx + ln * fh * 1.0 + sway * fh * 0.07, tipY = by - fh * (1 - 0.22 * al);
-    g.save(); g.globalCompositeOperation = 'lighter';
-    // halo
-    const R = fh * 2.5 + c.w * 0.6;
-    g.globalAlpha = clamp(0.95 * life * (0.86 + 0.14 * flick), 0, 1);
-    g.drawImage(HALO, (bx + tipX) / 2 - R, (by + tipY) / 2 - R, R * 2, R * 2);
-    g.globalAlpha = 1;
-    // body
-    flamePath(g, tipX, tipY, bx, by, r, fh);
-    const bg = g.createLinearGradient(bx, by + r, tipX, tipY);
-    bg.addColorStop(0, 'rgba(59,68,224,0.95)'); bg.addColorStop(0.16, 'rgba(92,102,244,0.92)');
-    bg.addColorStop(0.42, 'rgba(169,175,255,0.92)'); bg.addColorStop(0.78, 'rgba(206,210,255,0.5)');
-    bg.addColorStop(1, 'rgba(225,228,255,0)');
-    g.fillStyle = bg; g.fill();
-    // white core
-    const ch = fh * 0.56, cr = r * 0.56;
-    const cby = by - r * 0.15, cbx = bx + ln * r * 0.2;
-    const ctx2 = cbx + ln * ch * 0.85 + sway * ch * 0.05, cty = cby - ch;
-    flamePath(g, ctx2, cty, cbx, cby, cr, ch);
-    const cg = g.createLinearGradient(cbx, cby + cr, ctx2, cty);
-    cg.addColorStop(0, 'rgba(120,130,255,0.35)'); cg.addColorStop(0.28, 'rgba(255,255,255,0.92)'); cg.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = cg; g.fill();
-    // blue base
-    const eg = g.createRadialGradient(bx, by + r * 0.25, 0, bx, by + r * 0.25, r * 1.15);
-    eg.addColorStop(0, 'rgba(59,68,224,0.9)'); eg.addColorStop(1, 'rgba(59,68,224,0)');
-    g.fillStyle = eg; g.beginPath(); g.ellipse(bx, by + r * 0.25, r * 1.15, r * 0.7, 0, 0, Math.PI * 2); g.fill();
-    g.restore();
+    const L = c.lit ? (0.78 + 0.22 * flick) * life : 0;
+    const lean = clamp(c.lean, -1.4, 1.4);
+    c.wick.rotation.z = -lean * 0.25;
+    const wx = c.x + lean * 0.012, wy = PH + c.h - 0.055 + 0.1, wz = c.z;
+    c.fx = wx / S; c.fy = -wy / S;
+    [c.sx, c.sy] = toScreen(c.x, PH + c.h * 0.5, c.z);
+    c.u.uGlow.value = L + c.emberV * 0.05;
+    const un = c.flame.material.uniforms;
+    un.uTime.value = t; un.uLean.value = lean; un.uLife.value = Math.max(0.05, life); un.uVis.value = c.lit ? clamp(c.ign * 1.4, 0, 1) * (0.6 + 0.4 * c.heat) : 0; un.uBlow.value = blow;
+    c.flame.visible = c.lit;
+    c.flame.position.set(wx, wy, wz); c.flame.quaternion.copy(camQ);
+    c.light.position.set(wx + lean * 0.22, wy + 0.24, wz + 0.04);
+    c.light.intensity = c.lit ? 0.6 * L : 0;
+    c.ember.visible = c.emberV > 0.01;
+    if (c.ember.visible) { const e = c.emberV; c.ember.material.color.setRGB(2.4 * e, 2.2 * e, 4.6 * e); c.ember.position.set(0, c.h - 0.055 + 0.105, 0); }
   }
 
-  // ---------- loop ----------
-  function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
-
-    // input
-    if (hold && performance.now() - downT > 150) holdAmt = Math.min(0.85, holdAmt + dt * 2.6);
-    else holdAmt = Math.max(0, holdAmt - dt * 4);
-    const target = Math.max(readMic(), holdAmt, window.__blow || 0);
-    blow += (target - blow) * (target > blow ? 0.45 : 0.07);
-    if (!$('meter').classList.contains('gone')) $('meterFill').style.height = (blow * 100).toFixed(0) + '%';
-
-    // candles
-    for (const c of candles) {
-      if (c.lighting > 0) { c.lighting -= dt; if (c.lighting <= 0) { c.lighting = 0; c.lit = true; c.heat = 1; c.ign = 0; c.smokeT = 0; c.ember = 0; spark(c); } }
-      // breath hits the middle and spreads out: outer flames lean outwards, the middle one ducks
-      const d = c.dir === 0 ? 0.25 : c.dir;
-      const leanT = c.lit ? blow * c.k * Math.sign(d) * (0.35 + 0.65 * Math.abs(d)) : 0;
-      c.leanV += (leanT - c.lean) * 70 * dt; c.leanV *= Math.exp(-10 * dt); c.lean += c.leanV * dt;
-      if (c.lit) {
-        c.ign = Math.min(1, c.ign + dt * 1.7);
-        if (blow > c.th) c.heat -= (blow - c.th) * dt * 2.3 * c.burn; else c.heat = Math.min(1, c.heat + dt * 0.55);
-        if (c.heat <= 0) { c.lit = false; c.heat = 0; c.ember = 1; c.smokeT = 2.6; c.acc = 0; puff(c); }
-      } else {
-        c.ember = Math.max(0, c.ember - dt * 0.6);
-        if (c.smokeT > 0) { c.smokeT -= dt; emitWisp(c, dt); }
-      }
+  // particles
+  for (const p of parts) {
+    if (p.delay > 0) { p.delay -= dt; continue; }
+    p.age += dt;
+    if (p.mode === 'text') {
+      const k = Math.min(1, p.age / 1.2), k2 = k * k;
+      const nx = n2(p.x * 0.01, p.y * 0.01 + t * 0.4);
+      const sh = 0.7 * Math.sin(t * 1.6 + p.ph);
+      p.vx += ((p.tx + sh - p.x) * 10 * k2 - p.vx * (1.6 + 4.2 * k) + nx * 70 * (1 - k)) * dt;
+      p.vy += ((p.ty + sh * 0.6 - p.y) * 10 * k2 - p.vy * (1.6 + 4.2 * k) - 55 * (1 - k)) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += (p.tz - p.z) * Math.min(1, dt * 2);
+      p.a = Math.min(1, p.age * 1.4);
+    } else if (p.mode === 'free') {
+      p.vy -= 16 * dt; p.vx += n2(p.x * 0.008, p.y * 0.008 + t * 0.3) * 40 * dt;
+      p.vx *= Math.exp(-0.6 * dt); p.x += p.vx * dt; p.y += p.vy * dt;
+      p.size += dt * 2.4; p.a = Math.max(0, 1 - p.age / 2.4);
+      if (p.a <= 0) p.dead = true;
+    } else if (p.mode === 'wisp') {
+      p.vy -= 14 * dt; p.vx += n2(p.x * 0.012, p.y * 0.012 + t * 0.5) * 55 * dt;
+      p.vx *= Math.exp(-0.9 * dt); p.vy *= Math.exp(-0.25 * dt);
+      p.x += p.vx * dt; p.y += p.vy * dt; p.size += dt * 6.5;
+      if (p.age > p.life) p.dead = true;
+    } else if (p.mode === 'spark') {
+      p.vy += 220 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+      if (p.age > p.life) p.dead = true;
     }
-    const litNow = candles.filter(c => c.lit).length;
-    const litFrac = litNow / candles.length;
-    litSmooth += (litFrac - litSmooth) * Math.min(1, dt * 3);
-    const glowT = state === 'writing' && !released ? clamp((writeT - 1) / 1.6, 0, 1) : 0;
-    glow += (glowT - glow) * Math.min(1, dt * 2);
-
-    // story
-    const lighting = candles.some(c => c.lighting > 0);
-    if (state === 'lit' && litNow === 0 && !lighting) {
-      state = 'writing'; writeT = 0; released = false; spawnText();
-      $('ui').classList.add('hidden'); $('top').classList.add('hidden'); $('title').classList.add('out');
-    }
-    if (state === 'writing') {
-      writeT += dt;
-      if (writeT > 9 && !released) releaseText();
-      if (writeT > 10.6) {
-        state = 'done';
-        $('ui').classList.remove('hidden'); $('top').classList.remove('hidden');
-        $('h1').textContent = 'Make another wish.'; $('eyebrow').textContent = 'Blow out the candles'; $('title').classList.remove('out');
-        $('hint').textContent = 'Tap to light them again.';
-        $('small').textContent = 'Send someone candles. When they blow them out, the smoke writes your words.';
-        $('sendBtn').classList.remove('gone');
-      }
-    }
-
-    // particles
-    for (const p of parts) {
-      if (p.delay > 0) { p.delay -= dt; continue; }
-      p.age += dt;
-      if (p.mode === 'text') {
-        const k = Math.min(1, p.age / 1.2), k2 = k * k;
-        const nx = n2(p.x * 0.01, p.y * 0.01 + t * 0.4);
-        const sh = 0.7 * Math.sin(t * 1.6 + p.ph);
-        p.vx += ((p.tx + sh - p.x) * 10 * k2 - p.vx * (1.6 + 4.2 * k) + nx * 70 * (1 - k)) * dt;
-        p.vy += ((p.ty + sh * 0.6 - p.y) * 10 * k2 - p.vy * (1.6 + 4.2 * k) - 55 * (1 - k)) * dt;
-        p.x += p.vx * dt; p.y += p.vy * dt;
-        p.a = Math.min(1, p.age * 1.4);
-      } else if (p.mode === 'free') {
-        p.vy -= 16 * dt; p.vx += n2(p.x * 0.008, p.y * 0.008 + t * 0.3) * 40 * dt;
-        p.vx *= Math.exp(-0.6 * dt); p.x += p.vx * dt; p.y += p.vy * dt;
-        p.size += dt * 2.4; p.a = Math.max(0, 1 - p.age / 2.4);
-        if (p.a <= 0) p.dead = true;
-      } else if (p.mode === 'wisp') {
-        p.vy -= 14 * dt; p.vx += n2(p.x * 0.012, p.y * 0.012 + t * 0.5) * 55 * dt;
-        p.vx *= Math.exp(-0.9 * dt); p.vy *= Math.exp(-0.25 * dt);
-        p.x += p.vx * dt; p.y += p.vy * dt; p.size += dt * 6.5;
-        if (p.age > p.life) p.dead = true;
-      } else if (p.mode === 'spark') {
-        p.vy += 220 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-        if (p.age > p.life) p.dead = true;
-      }
-    }
-    if (parts.length > 9000 || parts.some(p => p.dead)) parts = parts.filter(p => !p.dead).slice(-9000);
-
-    // ---------- render ----------
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    ctx.fillStyle = '#0a0a0c'; ctx.fillRect(0, 0, W, H);
-    { const k = 0.35 + 0.65 * litSmooth + 0.25 * glow;
-      for (const [px, py, rx, ry, col] of AURA) {
-        ctx.save(); ctx.translate(px * W, py * H); ctx.scale(rx * W, ry * H);
-        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        gr.addColorStop(0, `rgba(${col},${(col === '169,175,255' ? 0.1 : 0.3) * k})`); gr.addColorStop(1, `rgba(${col},0)`);
-        ctx.fillStyle = gr; ctx.fillRect(-1, -1, 2, 2); ctx.restore(); } }
-    const gx = W / 2, gy = y0 - u * 2.6, GR = Math.max(W, H) * 0.8;
-    const ag = ctx.createRadialGradient(gx, gy, 0, gx, gy, GR);
-    ag.addColorStop(0, `rgba(59,68,224,${0.22 * litSmooth})`);
-    if (glow > 0.01) { const tg2 = ctx.createRadialGradient(W / 2, H * 0.2, 0, W / 2, H * 0.2, Math.max(W, H) * 0.6); tg2.addColorStop(0, `rgba(169,175,255,${0.09 * glow})`); tg2.addColorStop(1, 'rgba(169,175,255,0)'); ctx.fillStyle = tg2; ctx.fillRect(0, 0, W, H); } ag.addColorStop(0.35, `rgba(59,68,224,${0.07 * litSmooth})`); ag.addColorStop(1, 'rgba(59,68,224,0)');
-    ctx.fillStyle = ag; ctx.fillRect(0, 0, W, H);
-    // table
-    const tg = ctx.createLinearGradient(0, y0, 0, H);
-    tg.addColorStop(0, `rgba(${30 + 20 * litSmooth | 0},${30 + 20 * litSmooth | 0},${42 + 34 * litSmooth | 0},0.9)`); tg.addColorStop(1, 'rgba(10,10,12,0.96)');
-    ctx.fillStyle = tg; ctx.fillRect(0, y0, W, H - y0);
-
-    // scene layer
-    sx.setTransform(1, 0, 0, 1, 0, 0); sx.clearRect(0, 0, scene.width, scene.height); sx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    sx.globalCompositeOperation = 'source-over';
-    const fl = [];
-    for (const c of candles) {
-      const s = c.seed, amp = 0.55 + 1.6 * blow;
-      const flick = (Math.sin(t * 13 + s) * 0.5 + Math.sin(t * 7.3 + s * 2) * 0.3 + Math.sin(t * 23.1 + s * 3) * 0.2) * amp;
-      const flick2 = Math.sin(t * 17.7 + s * 5) * amp;
-      const sway = Math.sin(t * 2.1 + s) * 0.6 + Math.sin(t * 5.3 + s * 1.7) * 0.4 * (0.4 + blow);
-      fl.push([flick, flick2, sway]);
-      drawCandle(sx, c, clamp(flick, -1, 1), litSmooth + glow * 0.22);
-    }
-    candles.forEach((c, i) => drawFlame(sx, c, fl[i][0], fl[i][1], fl[i][2]));
-
-    // reflection on the table
-    ctx.save();
-    ctx.beginPath(); ctx.rect(0, y0, W, H - y0); ctx.clip();
-    ctx.globalAlpha = 0.2;
-    ctx.translate(0, y0 * 2); ctx.scale(1, -1);
-    ctx.drawImage(scene, 0, 0, W, H);
-    ctx.restore();
-    const fg = ctx.createLinearGradient(0, y0, 0, y0 + H * 0.2);
-    fg.addColorStop(0, 'rgba(10,10,12,0)'); fg.addColorStop(1, 'rgba(10,10,12,0.96)');
-    ctx.fillStyle = fg; ctx.fillRect(0, y0, W, H - y0);
-    ctx.fillStyle = `rgba(255,255,255,${0.05 + 0.07 * litSmooth})`; ctx.fillRect(0, y0, W, 1);
-    // light pool on the table
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    ctx.translate(W / 2, y0 + u * 0.15); ctx.scale(1, 0.16);
-    const span = (candles[candles.length - 1].x - candles[0].x) * 0.75 + u * 3;
-    const pg = ctx.createRadialGradient(0, 0, 0, 0, 0, span);
-    pg.addColorStop(0, `rgba(169,175,255,${0.16 * litSmooth})`); pg.addColorStop(1, 'rgba(169,175,255,0)');
-    ctx.fillStyle = pg; ctx.fillRect(-span, -span, span * 2, span * 2);
-    ctx.restore();
-    // the candles
-    ctx.drawImage(scene, 0, 0, W, H);
-
-    // smoke
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    for (const p of parts) {
-      if (p.delay > 0) continue;
-      let a, s;
-      if (p.mode === 'text') { a = (p.big ? 0.2 : 0.55) * p.a; s = p.size * (p.big ? 3 : 1.6); }
-      else if (p.mode === 'free') { a = (p.big ? 0.16 : 0.36) * p.a; s = p.size * (p.big ? 3.8 : 2); }
-      else if (p.mode === 'wisp') { const k = p.age / p.life; a = p.a * 0.17 * Math.pow(1 - k, 1.6) * Math.min(1, p.age * 6); s = p.size * 2; }
-      else { a = 1 - p.age / p.life; s = 2.2; ctx.globalAlpha = a; ctx.drawImage(SPARK, p.x - s, p.y - s, s * 2, s * 2); continue; }
-      if (a <= 0.003) continue;
-      ctx.globalAlpha = a;
-      ctx.drawImage(SMOKE, p.x - s, p.y - s, s * 2, s * 2);
-    }
-    ctx.restore();
-
-    // vignette
-    const vg = ctx.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.3, W / 2, H * 0.55, Math.max(W, H) * 0.85);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
-    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
-
-    requestAnimationFrame(frame);
   }
+  if (parts.length > MAXP || parts.some(p => p.dead)) parts = parts.filter(p => !p.dead).slice(-MAXP);
+  let n = 0;
+  const span = Math.max(1, textMaxX - textMinX);
+  for (const p of parts) {
+    if (p.delay > 0) continue;
+    let a, s, col;
+    if (p.mode === 'text' || p.mode === 'free') {
+      const k = p.mode === 'text' ? clamp((p.age - 0.3) / 1.2, 0, 1) : 1;
+      const g = clamp((p.x - textMinX) / span, 0, 1);
+      const tc = [LAV[0] + (BLU[0] - LAV[0]) * g, LAV[1] + (BLU[1] - LAV[1]) * g, LAV[2] + (BLU[2] - LAV[2]) * g];
+      col = [SMK[0] + (tc[0] - SMK[0]) * k, SMK[1] + (tc[1] - SMK[1]) * k, SMK[2] + (tc[2] - SMK[2]) * k];
+      if (p.mode === 'text') { a = (p.big ? 0.32 : 0.62) * p.a; s = p.size * (p.big ? 3.4 : 1.25); }
+      else { a = (p.big ? 0.2 : 0.32) * p.a; s = p.size * (p.big ? 4 : 2); }
+    } else if (p.mode === 'wisp') { const k = p.age / p.life; a = p.a * 0.16 * Math.pow(1 - k, 1.3) * Math.min(1, p.age * 5); s = p.size * 1.7; col = SMK; }
+    else { a = 2.5 * (1 - p.age / p.life); s = 1.4; col = [1.6, 1.6, 2.2]; }
+    if (a <= 0.003) continue;
+    pPos[n * 3] = p.x * S; pPos[n * 3 + 1] = -p.y * S; pPos[n * 3 + 2] = p.z;
+    pCol[n * 3] = col[0]; pCol[n * 3 + 1] = col[1]; pCol[n * 3 + 2] = col[2];
+    pSize[n] = s * 2 * S; pAlpha[n] = a; n++;
+  }
+  pGeo.setDrawRange(0, n);
+  for (const k of ['position', 'aSize', 'aAlpha', 'aCol']) pGeo.attributes[k].needsUpdate = true;
 
-  addEventListener('resize', resize);
-  resize();
-  if (document.fonts) document.fonts.ready.then(() => buildText());
+  grade.uniforms.uTime.value = t;
+  composer.render(dt);
   requestAnimationFrame(frame);
-  window.__state = () => ({ state, blow: +blow.toFixed(2), lit: candles.filter(c => c.lit).length, parts: parts.length });
-})();
+}
+
+addEventListener('resize', resize);
+addEventListener('hashchange', () => location.reload());
+resize();
+if (document.fonts) document.fonts.ready.then(() => buildText());
+requestAnimationFrame(frame);
+window.__state = () => ({ state, blow: +blow.toFixed(2), lit: candles.filter(c => c.lit).length, parts: parts.length });
 </script>
 </body>
 </html>
