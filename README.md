@@ -11,6 +11,7 @@ A page lit by five candles. Blow into your mic: the flames lean away, go out one
 ## How it works
 - One HTML page with a real 3D scene in [Three.js](https://threejs.org) (included in `vendor/`, MIT licence). No build step.
 - A bright studio: a seamless sweep, a stone plinth, window light with soft shadows, wax candles with drips and a soft glow near the flame.
+- One candle stands on the plinth. The others float around it with small spheres and icon tiles, drift slowly and lean away when you blow.
 - The mic level comes from the Web Audio API (an analyser node, loudness only). The sound never leaves the browser and nothing is recorded.
 - Each flame has its own strength. A soft breath bends them; a strong one puts them out, the weakest first.
 - The words are sampled from text drawn off screen. Each smoke grain gets a point in a letter and is pulled there by a spring. The colour runs from lavender to blue.
