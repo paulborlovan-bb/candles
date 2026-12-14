@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blow out the candles · Website 01 of 30</title>
 <meta name="description" content="A website lit by candles. Blow into your mic, and the smoke writes a message.">
-<meta name="theme-color" content="#f5f5f7">
+<meta name="theme-color" content="#ebe4da">
 <meta property="og:title" content="Blow out the candles">
-<meta property="og:description" content="Floating candles in soft daylight. Make a wish, blow into your mic, and the smoke writes the words.">
+<meta property="og:description" content="Real candles in warm daylight. Make a wish, blow into your mic, and the smoke writes the words.">
 <meta property="og:image" content="https://paulborlovan-bb.github.io/candles/preview/desktop-lit.jpg">
 <meta property="og:url" content="https://paulborlovan-bb.github.io/candles/">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <style>
   /* Paul Borlovan look, light: Inter, Apple greys, glass chips, glossy dark pills (from paulborlovan.com) */
-  :root { --bg:#f5f5f7; --ink:#1d1d1f; --g1:#6e6e73; --g2:#86868b; --lav:#A9AFFF; --blue:#3B44E0;
+  :root { --bg:#ebe4da; --ink:#1d1d1f; --g1:#6e6a66; --g2:#8a857f;
     --pad:max(4vw,16px); --ease:cubic-bezier(.25,.1,.25,1); --ease-out:cubic-bezier(.22,1,.36,1);
     --glass:rgba(255,255,255,.56); --gline:rgba(255,255,255,.8);
     --gsh:inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 14px 34px -16px rgba(0,0,0,.16); }
@@ -31,7 +31,7 @@
     background:var(--glass); border:1px solid var(--gline); box-shadow:var(--gsh);
     -webkit-backdrop-filter:blur(20px) saturate(1.6); backdrop-filter:blur(20px) saturate(1.6);
     font-size:13px; font-weight:500; letter-spacing:-.01em; color:var(--ink); }
-  .chip .dot { width:6px; height:6px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 3px rgba(59,68,224,.14); }
+  .chip .dot { width:6px; height:6px; border-radius:50%; background:var(--ink); box-shadow:0 0 0 3px rgba(29,29,31,.1); }
   .title { position:fixed; z-index:1; left:0; right:0; top:var(--ty, 28vh); transform:translateY(-50%); text-align:center;
     padding:0 var(--pad); pointer-events:none; transition:opacity .9s var(--ease), filter .9s var(--ease), transform .9s var(--ease-out); }
   .title .eyebrow { font-size:clamp(13px, 1.1vw, 15px); font-weight:600; letter-spacing:-.005em; color:var(--g1); margin-bottom:14px; }
@@ -60,7 +60,7 @@
   .hidden { opacity:0 !important; pointer-events:none !important; }
   .gone { display:none !important; }
   .sheet { position:fixed; inset:0; z-index:5; display:flex; align-items:center; justify-content:center; padding:20px;
-    background:rgba(245,245,247,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:opacity .35s var(--ease); }
+    background:rgba(235,228,218,.5); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); transition:opacity .35s var(--ease); }
   .card { width:min(440px, 100%); background:rgba(255,255,255,.78); border:1px solid rgba(255,255,255,.9); border-radius:28px;
     box-shadow:inset 0 1px 0 #fff, 0 40px 80px -30px rgba(0,0,0,.25);
     -webkit-backdrop-filter:blur(30px) saturate(1.6); backdrop-filter:blur(30px) saturate(1.6);
@@ -69,13 +69,13 @@
   .sub { font-size:15px; color:var(--g1); line-height:1.45; letter-spacing:-.01em; }
   input { width:100%; font:inherit; font-size:17px; letter-spacing:-.01em; color:var(--ink); background:rgba(0,0,0,.035);
     border:1px solid rgba(0,0,0,.08); border-radius:14px; padding:13px 15px; outline:none; transition:border-color .2s, box-shadow .2s; }
-  input:focus { border-color:var(--blue); box-shadow:0 0 0 4px rgba(59,68,224,.14); }
+  input:focus { border-color:var(--ink); box-shadow:0 0 0 4px rgba(29,29,31,.08); }
   .meter { position:fixed; z-index:3; right:20px; bottom:20px; width:8px; height:120px; border-radius:4px; background:rgba(0,0,0,.08); overflow:hidden; }
-  .meter i { position:absolute; left:0; right:0; bottom:0; background:var(--blue); }
+  .meter i { position:absolute; left:0; right:0; bottom:0; background:var(--ink); }
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="A candle on a stone plinth with more candles floating around it in soft daylight. Blow into your microphone to blow them out."></canvas>
+<canvas id="c" aria-label="Candles of different sizes on travertine stone in warm daylight. Blow into your microphone to blow them out."></canvas>
 <div class="top" id="top"><span class="chip"><span class="dot"></span>Website 01 / 30</span><span class="chip">Paul Borlovan</span></div>
 <div class="title" id="title">
   <div class="eyebrow" id="eyebrow">Blow out the candles</div>
@@ -112,7 +112,6 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const $ = id => document.getElementById(id);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -121,28 +120,28 @@ const n2 = (x, y) => Math.sin(x * 1.7 + y * 0.9) * 0.5 + Math.sin(x * 0.63 - y *
 const ease3 = k => 1 - Math.pow(1 - clamp(k, 0, 1), 3);
 const V2 = THREE.Vector2;
 
-// ---------- renderer and scene: a bright studio with window light ----------
+// ---------- renderer and scene: a warm, calm room in daylight ----------
 const cvs = $('c');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: cvs, antialias: true, powerPreference: 'high-performance' }); }
 catch (e) { $('hint').textContent = 'This page needs WebGL. Try another browser.'; throw e; }
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.1;
+renderer.toneMappingExposure = 0.98;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 
-const BG = new THREE.Color(0xeceaf2);
+const BG = new THREE.Color(0xe7ded2);
 const scene = new THREE.Scene();
 scene.background = BG;
 scene.fog = new THREE.Fog(BG, 24, 60);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.22;
+scene.environmentIntensity = 0.25;
 
 const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 120);
 
-// seamless studio sweep: floor that curves up into the wall
+// seamless sweep: the floor curves softly up into the wall
 function sweepGeometry() {
   const prof = [];
   for (let i = 0; i <= 20; i++) prof.push([12 - i * (15 / 20), 0]);
@@ -154,43 +153,62 @@ function sweepGeometry() {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
-const sweep = new THREE.Mesh(sweepGeometry(), new THREE.MeshStandardMaterial({ color: 0xf2f1f7, roughness: 0.94 }));
+const sweep = new THREE.Mesh(sweepGeometry(), new THREE.MeshStandardMaterial({ color: 0xece4d9, roughness: 0.96 }));
 sweep.receiveShadow = true; scene.add(sweep);
 
-// stone plinth with soft rounded edges
-const PH = 0.22;
-function plinthGeometry(Rp) {
-  const e = 0.035, pts = [new V2(0.0001, 0)];
+// travertine stone for the plinths
+function stoneTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  g.fillStyle = '#dcd2c5'; g.fillRect(0, 0, 512, 512);
+  const img = g.getImageData(0, 0, 512, 512), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  g.globalAlpha = 0.22;
+  for (let i = 0; i < 16; i++) {
+    g.strokeStyle = Math.random() < 0.5 ? '#c4b7a6' : '#e8e0d4'; g.lineWidth = 1 + Math.random() * 4;
+    g.beginPath(); let y = Math.random() * 512; g.moveTo(0, y);
+    for (let x = 0; x <= 512; x += 32) { y += (Math.random() - 0.5) * 6; g.lineTo(x, y); }
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+  for (let i = 0; i < 700; i++) {
+    g.fillStyle = `rgba(140,124,106,${(Math.random() * 0.22).toFixed(3)})`;
+    g.beginPath(); g.ellipse(Math.random() * 512, Math.random() * 512, 0.6 + Math.random() * 2.8, 0.4 + Math.random() * 0.8, 0, 0, 6.283); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1); t.anisotropy = 4;
+  return t;
+}
+const plinthMat = new THREE.MeshPhysicalMaterial({ map: stoneTexture(), color: 0xffffff, roughness: 0.62, clearcoat: 0.12, clearcoatRoughness: 0.5 });
+function plinthGeometry(Rp, h) {
+  const e = 0.03, pts = [new V2(0.0001, 0)];
   for (let i = 0; i <= 6; i++) { const q = i / 6 * Math.PI / 2; pts.push(new V2(Rp - e + Math.sin(q) * e, e - Math.cos(q) * e)); }
-  for (let i = 0; i <= 6; i++) { const q = i / 6 * Math.PI / 2; pts.push(new V2(Rp - e + Math.cos(q) * e, PH - e + Math.sin(q) * e)); }
-  pts.push(new V2(0.0001, PH));
+  for (let i = 0; i <= 6; i++) { const q = i / 6 * Math.PI / 2; pts.push(new V2(Rp - e + Math.cos(q) * e, h - e + Math.sin(q) * e)); }
+  pts.push(new V2(0.0001, h));
   return new THREE.LatheGeometry(pts, 160);
 }
-const plinthMat = new THREE.MeshPhysicalMaterial({ color: 0xe8e9fb, roughness: 0.28, clearcoat: 0.8, clearcoatRoughness: 0.18 });
-let plinth = null;
+let plinths = [];
 
-// window light from the front left: light through panes, soft long shadows
+// soft window light from the front left, warm, no hard stripes
 function windowTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
-  g.fillStyle = '#7a7a87'; g.fillRect(0, 0, 512, 512);
-  g.save(); g.translate(256, 256); g.rotate(-0.55); g.filter = 'blur(9px)'; g.fillStyle = '#ffffff';
-  for (const [x, w] of [[-210, 95], [-92, 130], [62, 74], [158, 46]]) g.fillRect(x, -420, w, 840);
-  g.restore();
+  g.fillStyle = '#aaa49c'; g.fillRect(0, 0, 512, 512);
+  g.filter = 'blur(40px)'; g.fillStyle = '#ffffff';
+  g.fillRect(70, 50, 170, 420); g.fillRect(272, 50, 170, 420);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const key = new THREE.SpotLight(0xffffff, 2.7, 0, 0.62, 0.5, 0);
-key.position.set(7.5, 9.5, 8); key.target.position.set(-0.6, 0.9, -2.2);
+const key = new THREE.SpotLight(0xfff1e2, 2.7, 0, 0.7, 0.8, 0);
+key.position.set(-7, 9, 8); key.target.position.set(0.6, 0.6, -2);
 key.map = windowTexture();
-key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 9; key.shadow.blurSamples = 10;
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 12; key.shadow.blurSamples = 10;
 key.shadow.bias = -0.0003; key.shadow.camera.near = 6; key.shadow.camera.far = 40;
 scene.add(key, key.target);
-const hemi = new THREE.HemisphereLight(0xffffff, 0xc9c8da, 0.5); scene.add(hemi);
-const back = new THREE.DirectionalLight(0xe9eaff, 0.45); back.position.set(3, 4, -6); scene.add(back);
+const hemi = new THREE.HemisphereLight(0xfff8ef, 0xd6c7b3, 0.42); scene.add(hemi);
+const back = new THREE.DirectionalLight(0xffe8d0, 0.35); back.position.set(4, 5, -6); scene.add(back);
 
 // ---------- materials ----------
 function waxMaterial(u) {
-  const m = new THREE.MeshPhysicalMaterial({ color: 0xfbfbfb, roughness: 0.38, sheen: 0.2, sheenRoughness: 0.5,
-    sheenColor: new THREE.Color(0xc9ccff), clearcoat: 0.3, clearcoatRoughness: 0.35 });
+  const m = new THREE.MeshPhysicalMaterial({ color: 0xf6f2ea, roughness: 0.46, sheen: 0.3, sheenRoughness: 0.6,
+    sheenColor: new THREE.Color(0xfff3e2), clearcoat: 0.18, clearcoatRoughness: 0.4 });
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader
@@ -198,42 +216,50 @@ function waxMaterial(u) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position.y;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying float vY;\nuniform float uGlow;\nuniform float uTop;\nuniform vec3 uTint;')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat sss = smoothstep(uTop - 0.6, uTop, vY);\ntotalEmissiveRadiance += uTint * uGlow * (pow(sss, 3.0) * 0.12 + pow(sss, 12.0) * 0.6);');
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nfloat sss = smoothstep(uTop - 0.32, uTop, vY);\ntotalEmissiveRadiance += uTint * uGlow * (pow(sss, 3.0) * 0.07 + pow(sss, 16.0) * 0.8);');
   };
   m.customProgramCacheKey = () => 'wax';
   return m;
 }
 
+// a real candle flame: blue base, dark zone at the wick, white-yellow core, orange edge, soft glow
 const flameVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
 const flameFS = `
 uniform float uTime, uLean, uLife, uVis, uSeed, uBlow;
 varying vec2 vUv;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+  return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
 void main(){
   vec2 p = (vUv - vec2(0.5, 0.15)) * vec2(1.4, 1.5);
-  float amp = 0.55 + 1.6 * uBlow;
-  float fl = (sin(uTime*13.0+uSeed)*0.5 + sin(uTime*7.3+uSeed*2.0)*0.3 + sin(uTime*23.1+uSeed*3.0)*0.2) * amp;
-  float sway = sin(uTime*2.1+uSeed)*0.6 + sin(uTime*5.3+uSeed*1.7)*0.4*(0.4+uBlow);
+  float amp = 0.45 + 1.6 * uBlow;
+  float fl = (sin(uTime*11.0+uSeed)*0.5 + sin(uTime*6.3+uSeed*2.0)*0.3 + sin(uTime*19.1+uSeed*3.0)*0.2) * amp;
+  float sway = sin(uTime*1.9+uSeed)*0.6 + sin(uTime*4.7+uSeed*1.7)*0.4*(0.4+uBlow);
   float al = min(1.0, abs(uLean));
-  float L = 0.58 * uLife * (0.92 + 0.1*fl) * (1.0 - 0.3*al) * (1.0 - 0.25*uBlow*(1.0-al));
-  float Rr = 0.085 * (0.95 + 0.06*sin(uTime*17.7+uSeed*5.0)*amp) * (0.55 + 0.45*uLife);
+  float L = 0.6 * uLife * (0.94 + 0.07*fl) * (1.0 - 0.3*al) * (1.0 - 0.25*uBlow*(1.0-al));
+  float Rr = 0.072 * (0.96 + 0.05*sin(uTime*15.7+uSeed*5.0)*amp) * (0.55 + 0.45*uLife);
   float yN = p.y / max(L, 1e-3);
   float yc = clamp(yN, 0.0, 1.0);
-  float bend = uLean * L * 0.95 * pow(yc, 1.6) + sway * 0.06 * L * yc * yc + uLean * Rr * 0.6;
+  float bend = uLean * L * 0.95 * pow(yc, 1.6) + sway * 0.045 * L * yc * yc + uLean * Rr * 0.6;
+  bend += (vnoise(vec2(yN * 2.5, uTime * 5.0 + uSeed)) - 0.5) * 0.05 * L * yc * yc * (1.0 + 3.0 * uBlow);
   float x = p.x - bend;
-  float w = yN < 0.22 ? Rr * sqrt(max(0.0, 1.0 - pow((0.22 - yN) / 0.34, 2.0))) : Rr * pow(max(0.0, 1.0 - (yN - 0.22) / 0.78), 1.2);
+  float w = yN < 0.24 ? Rr * sqrt(max(0.0, 1.0 - pow((0.24 - yN) / 0.32, 2.0))) : Rr * pow(max(0.0, 1.0 - (yN - 0.24) / 0.76), 1.4);
   float q = abs(x) / max(w, 1e-4);
-  float inY = step(-0.12, yN) * step(yN, 1.0);
-  float body = (1.0 - smoothstep(0.45, 1.0, q)) * inY * (1.0 - smoothstep(0.7, 1.0, yN));
-  float core = (1.0 - smoothstep(0.12, 0.6, q)) * inY * smoothstep(0.02, 0.18, yN) * (1.0 - smoothstep(0.35, 0.72, yN));
-  float base = (1.0 - smoothstep(0.3, 1.0, q)) * inY * (1.0 - smoothstep(-0.05, 0.3, yN));
-  vec3 col = mix(vec3(0.42, 0.47, 1.0), vec3(0.9, 0.92, 1.0), smoothstep(0.35, 0.9, yN)) * body * 1.5;
-  col += vec3(0.08, 0.11, 0.9) * base * 1.6;
-  col += vec3(1.0) * core * 6.0;
-  float a = clamp(body * 0.85 + base * 0.9 + core, 0.0, 1.0);
-  vec2 hc = p - vec2(bend * 0.6, L * 0.42);
-  float hd = length(hc * vec2(1.1, 0.8));
-  float halo = (exp(-hd*hd/0.02) * 0.5 + exp(-hd*7.0) * 0.16) * (0.86 + 0.14*fl) * (0.4 + 0.6*uLife);
-  col += vec3(0.62, 0.66, 1.0) * halo * 0.55;
+  float inY = step(-0.08, yN) * step(yN, 1.0);
+  float body = (1.0 - smoothstep(0.5, 1.0, q)) * inY * (1.0 - 0.75 * smoothstep(0.7, 1.0, yN));
+  float inner = (1.0 - smoothstep(0.15, 0.72, q)) * smoothstep(0.1, 0.32, yN) * (1.0 - smoothstep(0.42, 0.86, yN));
+  float dark = (1.0 - smoothstep(0.08, 0.5, q)) * step(-0.02, yN) * (1.0 - smoothstep(0.02, 0.2, yN));
+  float blue = (1.0 - smoothstep(0.3, 1.05, q)) * smoothstep(-0.1, 0.0, yN) * (1.0 - smoothstep(0.06, 0.24, yN));
+  float edge = smoothstep(0.3, 0.95, q) + 0.5 * smoothstep(0.55, 1.0, yN);
+  vec3 col = mix(vec3(1.0, 0.6, 0.2), vec3(1.0, 0.36, 0.06), clamp(edge, 0.0, 1.0)) * body * 1.9;
+  col = mix(col, vec3(1.0, 0.86, 0.6) * 4.2, inner * (1.0 - dark));
+  col *= 1.0 - dark * 0.6;
+  col += vec3(0.12, 0.26, 1.0) * blue * 0.85;
+  float a = clamp(body * 0.94 + blue * 0.45, 0.0, 1.0);
+  vec2 hc = p - vec2(bend * 0.6, L * 0.45);
+  float hd = length(hc * vec2(1.0, 0.72));
+  float halo = (exp(-hd*hd/0.02) * 0.45 + exp(-hd*6.0) * 0.14) * (0.86 + 0.14*fl) * (0.4 + 0.6*uLife);
+  col += vec3(1.0, 0.62, 0.3) * halo;
   gl_FragColor = vec4(col, a) * uVis;
 }`;
 const flameGeo = new THREE.PlaneGeometry(1.4, 1.5); flameGeo.translate(0, 0.525, 0);
@@ -252,7 +278,7 @@ function candleGeometry(r, h, seed) {
   const g = new THREE.LatheGeometry(pts, 96);
   const p = g.attributes.position;
   const drips = [];
-  for (let k = 0; k < 5; k++) drips.push({ a: seed * 7.3 + k * 1.37 + Math.sin(seed * 3 + k) * 0.4, len: 0.1 + ((Math.sin(seed * 13.1 + k * 3.7) + 1) / 2) * 0.32, w: 0.006 + ((Math.sin(seed * 5.7 + k) + 1) / 2) * 0.01 });
+  for (let k = 0; k < 4; k++) drips.push({ a: seed * 7.3 + k * 1.57 + Math.sin(seed * 3 + k) * 0.4, len: 0.08 + ((Math.sin(seed * 13.1 + k * 3.7) + 1) / 2) * 0.24, w: 0.006 + ((Math.sin(seed * 5.7 + k) + 1) / 2) * 0.01 });
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i), rr = Math.hypot(x, z);
     if (rr < r * 0.85) continue;
@@ -262,7 +288,7 @@ function candleGeometry(r, h, seed) {
       const da = Math.atan2(Math.sin(a - dr.a), Math.cos(a - dr.a));
       const wgt = Math.exp(-da * da / dr.w);
       const yy = (h - y) / dr.len;
-      if (yy >= -0.05 && yy < 1.12) d += wgt * 0.014 * (yy < 0.9 ? 1 : Math.max(0, 1 - (yy - 0.9) / 0.22)) * (0.75 + 0.25 * Math.sqrt(Math.max(0, 1 - yy)));
+      if (yy >= -0.05 && yy < 1.12) d += wgt * 0.012 * (yy < 0.9 ? 1 : Math.max(0, 1 - (yy - 0.9) / 0.22)) * (0.75 + 0.25 * Math.sqrt(Math.max(0, 1 - yy)));
     }
     if (y > h - 0.04) d += Math.sin(a * 5 + seed) * 0.003 - 0.002;
     const sc = (rr + d) / rr; p.setX(i, x * sc); p.setZ(i, z * sc);
@@ -270,11 +296,11 @@ function candleGeometry(r, h, seed) {
   g.computeVertexNormals();
   return g;
 }
-const wickGeo = new THREE.CylinderGeometry(0.008, 0.011, 0.11, 8); wickGeo.translate(0, 0.055, 0);
-const wickMat = new THREE.MeshStandardMaterial({ color: 0x17171d, roughness: 0.9 });
-const emberGeo = new THREE.SphereGeometry(0.014, 10, 8);
+const wickGeo = new THREE.CylinderGeometry(0.007, 0.01, 0.1, 8); wickGeo.translate(0, 0.05, 0);
+const wickMat = new THREE.MeshStandardMaterial({ color: 0x1a1612, roughness: 0.9 });
+const emberGeo = new THREE.SphereGeometry(0.012, 10, 8);
 
-// ---------- smoke particles: soft points, coloured, normal blending ----------
+// ---------- smoke particles: soft grey points, normal blending ----------
 const MAXP = 9000;
 const pPos = new Float32Array(MAXP * 3), pSize = new Float32Array(MAXP), pAlpha = new Float32Array(MAXP), pCol = new Float32Array(MAXP * 3);
 const pGeo = new THREE.BufferGeometry();
@@ -292,13 +318,13 @@ const pMat = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
   blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
 const points = new THREE.Points(pGeo, pMat); points.frustumCulled = false; points.renderOrder = 5; scene.add(points);
-// colours in linear light: lavender #A9AFFF to blue #3B44E0, grey smoke for the wisps
-const LAV = [0.396, 0.428, 1.0], BLU = [0.044, 0.058, 0.745], SMK = [0.3, 0.31, 0.42];
+// colours in linear light: real smoke is grey, a little cooler than the warm room
+const TXT = [0.24, 0.24, 0.25], SMK = [0.38, 0.37, 0.37], SPK = [3.2, 1.7, 0.6];
 
 // ---------- post: bloom on the flames only, a little grain ----------
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.5, 1.35);
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.7, 0.55, 1.2);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -307,82 +333,42 @@ const grade = new ShaderPass({
   fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
     float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
     void main(){
-      vec2 c = vUv - 0.5; vec2 off = c * dot(c, c) * 0.012;
-      vec3 col = vec3(texture2D(tDiffuse, vUv + off).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - off).b);
-      float vig = 1.0 - smoothstep(0.4, 1.05, length(c * vec2(1.0, 0.92)) * 1.25);
-      col *= mix(0.84, 1.0, vig);
-      col += (hash(floor(vUv * uRes / 1.5) + fract(uTime * 7.31) * 113.0) - 0.5) * 0.026;
+      vec2 c = vUv - 0.5;
+      vec3 col = texture2D(tDiffuse, vUv).rgb;
+      float vig = 1.0 - smoothstep(0.5, 1.1, length(c * vec2(1.0, 0.92)) * 1.2);
+      col *= mix(0.95, 1.0, vig);
+      col += (hash(floor(vUv * uRes / 1.5) + fract(uTime * 7.31) * 113.0) - 0.5) * 0.018;
       gl_FragColor = vec4(col, 1.0);
     }` });
 composer.addPass(grade);
 
-// ---------- layouts ----------
+// ---------- layouts: candles of different sizes on travertine plinths ----------
 const LAYOUT = {
-  wide: { plinthR: 1.2, candles: [
-      { x: 0, y: PH, z: 0, k: 1.8 },
-      { x: 0.68, y: PH, z: 0.52, k: 0.68 },
-      { x: -1.42, y: 1.05, z: 0.32, k: 0.95, fl: 1 },
-      { x: 1.48, y: 1.5, z: -0.35, k: 1.05, fl: 1 },
-      { x: -0.78, y: 2.0, z: -0.85, k: 0.7, fl: 1 } ],
-    extras: [
-      { kind: 'ball', x: -2.05, y: 0.55, z: 0.9, r: 0.15, c: 0xc9ccff },
-      { kind: 'ball', x: 2.1, y: 2.45, z: -0.2, r: 0.1, c: 0xffffff },
-      { kind: 'ball', x: -0.2, y: 3.22, z: -0.5, r: 0.07, c: 0x3b44e0 },
-      { kind: 'ball', x: -1.8, y: 2.8, z: 0.2, r: 0.06, c: 0xa9afff },
-      { kind: 'ball', x: 1.15, y: 0.12, z: 1.3, r: 0.12, c: 0xffffff, ground: 1 },
-      { kind: 'tile', x: -2.05, y: 1.85, z: 0.55, s: 0.44, icon: 'mic' },
-      { kind: 'tile', x: 2.1, y: 0.95, z: 0.55, s: 0.38, icon: 'flame' },
-      { kind: 'tile', x: 0.85, y: 3.18, z: -0.95, s: 0.3, icon: 'spark' } ] },
-  narrow: { plinthR: 0.85, candles: [
-      { x: 0, y: PH, z: 0, k: 1.5 },
-      { x: -0.82, y: 1.25, z: 0.35, k: 0.8, fl: 1 },
-      { x: 0.8, y: 0.85, z: 0.5, k: 0.7, fl: 1 } ],
-    extras: [
-      { kind: 'ball', x: 0.78, y: 0.1, z: 1.05, r: 0.1, c: 0xc9ccff, ground: 1 },
-      { kind: 'ball', x: 0.2, y: 2.78, z: -0.6, r: 0.07, c: 0xffffff },
-      { kind: 'ball', x: -0.45, y: 2.95, z: -0.7, r: 0.05, c: 0x3b44e0 },
-      { kind: 'tile', x: 0.98, y: 2.5, z: -0.2, s: 0.3, icon: 'mic' },
-      { kind: 'tile', x: -0.98, y: 0.62, z: 0.6, s: 0.26, icon: 'spark' } ] }
+  wide: { plinths: [{ x: 0, z: 0.1, r: 1.6, h: 0.2 }, { x: -0.55, z: -0.25, r: 0.52, h: 0.5, y: 0.2 }],
+    candles: [
+      { x: -0.55, y: 0.7, z: -0.25, k: 1.3, r: 0.3 },
+      { x: 0.38, y: 0.2, z: -0.38, k: 1.75, r: 0.27 },
+      { x: 0.98, y: 0.2, z: 0.22, k: 0.95, r: 0.32 },
+      { x: 0.3, y: 0.2, z: 0.64, k: 0.62, r: 0.26 },
+      { x: -1.16, y: 0.2, z: 0.5, k: 0.88, r: 0.23 } ] },
+  narrow: { plinths: [{ x: 0, z: 0.1, r: 1.05, h: 0.2 }, { x: -0.32, z: -0.22, r: 0.44, h: 0.45, y: 0.2 }],
+    candles: [
+      { x: -0.32, y: 0.65, z: -0.22, k: 1.15, r: 0.28 },
+      { x: 0.5, y: 0.2, z: -0.06, k: 1.2, r: 0.26 },
+      { x: 0.06, y: 0.2, z: 0.6, k: 0.68, r: 0.25 } ] }
 };
-function iconTexture(kind) {
-  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
-  g.translate(128, 128);
-  if (kind === 'mic') {
-    g.strokeStyle = '#3B44E0'; g.lineWidth = 14; g.lineCap = 'round';
-    g.beginPath(); g.roundRect(-26, -78, 52, 100, 26); g.fillStyle = '#3B44E0'; g.fill();
-    g.beginPath(); g.arc(0, -8, 52, 0.15, Math.PI - 0.15); g.stroke();
-    g.beginPath(); g.moveTo(0, 46); g.lineTo(0, 78); g.stroke();
-  } else if (kind === 'flame') {
-    const gr = g.createLinearGradient(0, -86, 0, 76); gr.addColorStop(0, '#A9AFFF'); gr.addColorStop(1, '#3B44E0');
-    g.fillStyle = gr; g.beginPath(); g.moveTo(0, -86);
-    g.bezierCurveTo(14, -40, 60, -10, 56, 26); g.arc(0, 26, 56, 0, Math.PI); g.bezierCurveTo(-60, -10, -14, -40, 0, -86); g.fill();
-    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(0, 32, 20, 30, 0, 0, Math.PI * 2); g.fill();
-  } else {
-    g.fillStyle = '#A9AFFF'; g.beginPath();
-    for (let i = 0; i < 8; i++) { const r = i % 2 ? 22 : 84, a = i * Math.PI / 4 - Math.PI / 2; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
-    g.closePath(); g.fill();
-    g.fillStyle = '#3B44E0'; g.beginPath(); g.arc(58, -58, 13, 0, Math.PI * 2); g.fill();
-  }
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-}
-const tileMat = new THREE.MeshPhysicalMaterial({ color: 0xfbfbfd, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.2 });
-let extras = [];
 
 // ---------- state ----------
 let W = 0, H = 0, DPR = 1, narrow = false, S = 0.01;
-const R = 0.25;
 let candles = [], parts = [], textPts = [];
 let t = 0, last = performance.now(), introT = 0;
 let blow = 0, hold = false, holdAmt = 0, downT = 0;
 let mic = null;
 let state = 'lit';           // lit -> writing -> done -> (tap) lit
 let writeT = 0, released = false;
-let litSmooth = 1, glow = 0;
 let pxs = 0, pys = 0, pxT = 0, pyT = 0;
-let textMinX = -1, textMaxX = 1;
 const basePose = { d: 13, yc: 1, Vis: 6 };
 const tmpV = new THREE.Vector3(), camTarget = new THREE.Vector3(), tipV = new THREE.Vector3();
-let wind = 0;
 
 const hp = new URLSearchParams(location.hash.slice(1));
 const sent = (hp.get('m') || '').trim().slice(0, 32);
@@ -390,49 +376,36 @@ let message = sent || 'Merry Christmas';
 if (sent) { $('eyebrow').textContent = 'Someone sent you candles'; }
 
 // ---------- layout ----------
-function makeCandles() {
+function makeCandles(first) {
   for (const c of candles) scene.remove(c.group, c.flame, c.light);
-  for (const e of extras) scene.remove(e.obj);
-  if (plinth) scene.remove(plinth);
+  for (const m of plinths) scene.remove(m);
   const L = narrow ? LAYOUT.narrow : LAYOUT.wide;
-  plinth = new THREE.Mesh(plinthGeometry(L.plinthR), plinthMat); plinth.castShadow = plinth.receiveShadow = true; plinth.position.z = 0.12;
-  scene.add(plinth);
+  plinths = L.plinths.map(d => {
+    const m = new THREE.Mesh(plinthGeometry(d.r, d.h), plinthMat);
+    m.position.set(d.x, d.y || 0, d.z); m.rotation.y = Math.random() * 6.28; m.castShadow = m.receiveShadow = true;
+    scene.add(m); return m;
+  });
   const maxX = Math.max(...L.candles.map(c => Math.abs(c.x))) || 1;
+  const order = L.candles.map((c, i) => i).sort((a, b) => L.candles[a].x - L.candles[b].x);
   candles = L.candles.map((d, i) => {
     const h = d.k * 1.05, seed = Math.random() * 10;
-    const u = { uGlow: { value: 1 }, uTop: { value: h }, uTint: { value: new THREE.Color(0.62, 0.65, 1.0) } };
-    const body = new THREE.Mesh(candleGeometry(R, h, seed), waxMaterial(u));
+    const u = { uGlow: { value: 0 }, uTop: { value: h }, uTint: { value: new THREE.Color(1.0, 0.5, 0.2) } };
+    const body = new THREE.Mesh(candleGeometry(d.r, h, seed), waxMaterial(u));
     body.castShadow = true; body.receiveShadow = true;
     const group = new THREE.Group(); group.add(body);
     const wick = new THREE.Mesh(wickGeo, wickMat); wick.position.y = h - 0.055; wick.castShadow = true; group.add(wick);
     const ember = new THREE.Mesh(emberGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false })); ember.visible = false; group.add(ember);
-    const ry = Math.PI + (Math.random() - 0.5) * 0.6;
-    group.position.set(d.x, d.y, d.z); group.rotation.y = ry;
+    group.position.set(d.x, d.y, d.z); group.rotation.y = Math.PI + (Math.random() - 0.5) * 0.6;
     const flame = new THREE.Mesh(flameGeo, flameMaterial()); flame.renderOrder = 3;
     flame.material.uniforms.uSeed.value = seed * 10;
-    const light = new THREE.PointLight(0xc6caff, 1, 0, 2);
+    const light = new THREE.PointLight(0xff9a4a, 0, 0, 2);
     scene.add(group, flame, light);
-    return { k: d.k, h, x: d.x, z: d.z, bx: d.x, by: d.y, bz: d.z, fl: !!d.fl, ry, ph: Math.random() * 6.28, delay: d.fl ? 0.15 + i * 0.12 : 0,
-      seed, u, group, wick, ember, flame, light,
-      heat: 1, lit: true, ign: 1, lean: 0, leanV: 0, emberV: 0, smokeT: 0, acc: 0, lighting: 0,
+    // the candles light one by one when the page opens
+    const lightAt = (first && !reduce ? 0.9 : 0.15) + order.indexOf(i) * 0.28;
+    return { k: d.k, h, r: d.r, x: d.x, z: d.z, seed, u, group, wick, ember, flame, light,
+      heat: 1, lit: false, ign: 0, lean: 0, leanV: 0, emberV: 0, smokeT: 0, acc: 0, lighting: lightAt,
       th: 0.14 + Math.random() * 0.3, kk: 0.8 + Math.random() * 0.45, burn: 0.7 + Math.random() * 0.6,
-      dir: d.x / maxX, fx: 0, fy: 0, sx: 0, sy: 0 };
-  });
-  extras = L.extras.map((d, i) => {
-    let obj;
-    if (d.kind === 'ball') {
-      obj = new THREE.Mesh(new THREE.SphereGeometry(d.r, 40, 28), new THREE.MeshPhysicalMaterial({ color: d.c, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3 }));
-      if (d.ground) obj.position.y = d.r;
-    } else {
-      obj = new THREE.Group();
-      const box = new THREE.Mesh(new RoundedBoxGeometry(d.s, d.s, d.s * 0.22, 5, d.s * 0.2), tileMat);
-      box.castShadow = box.receiveShadow = true; obj.add(box);
-      const icon = new THREE.Mesh(new THREE.PlaneGeometry(d.s * 0.56, d.s * 0.56), new THREE.MeshStandardMaterial({ map: iconTexture(d.icon), transparent: true, roughness: 0.5 }));
-      icon.position.z = d.s * 0.111 + 0.002; obj.add(icon);
-    }
-    obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-    scene.add(obj);
-    return { ...d, obj, ph: Math.random() * 6.28, delay: 0.25 + i * 0.09, wx: 0, wy: 0 };
+      dir: d.x / maxX, fx: 0, fy: 0, sx: 0, sy: 0, fl: 0 };
   });
   const ext = 5;
   Object.assign(key.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext });
@@ -440,12 +413,12 @@ function makeCandles() {
 
 function setBasePose() {
   const L = narrow ? LAYOUT.narrow : LAYOUT.wide;
-  let ext = L.plinthR, top = 0;
-  for (const c of L.candles) { ext = Math.max(ext, Math.abs(c.x) + R); top = Math.max(top, c.y + c.k * 1.05 + 0.62); }
-  for (const e of L.extras) { const r = e.r || e.s / 2; ext = Math.max(ext, Math.abs(e.x) + r * 1.3); top = Math.max(top, e.y + r); }
-  const spanW = ext * 2 + (narrow ? 0.35 : 0.7);
-  top += narrow ? 1.45 : 1.2;
-  const baseF = narrow ? 0.7 : 0.77;
+  let ext = 0, top = 0;
+  for (const p of L.plinths) ext = Math.max(ext, Math.abs(p.x) + p.r);
+  for (const c of L.candles) { ext = Math.max(ext, Math.abs(c.x) + c.r); top = Math.max(top, c.y + c.k * 1.05 + 0.55); }
+  const spanW = ext * 2 + (narrow ? 0.4 : 1.4);
+  top += narrow ? 1.55 : 1.3;
+  const baseF = narrow ? 0.69 : 0.73;
   const Vis = Math.max(top / (baseF - 0.08), spanW / camera.aspect);
   const yc = (baseF - 0.5) * Vis;
   const d = Vis / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
@@ -457,10 +430,11 @@ function setBasePose() {
 
 function placeCamera(time, intro, still) {
   const { d, yc, Vis } = basePose;
-  const dd = d * (1 + 0.05 * (1 - intro));
-  const dx = still || reduce ? 0 : Math.sin(time * 0.11) * 0.03 * Vis + pxs * 0.05 * Vis;
+  const dd = d * (1 + 0.12 * (1 - intro));
+  const orbit = (1 - intro) * 0.16 * Vis;
+  const dx = still || reduce ? 0 : Math.sin(time * 0.11) * 0.025 * Vis + pxs * 0.05 * Vis + orbit;
   const dy = still || reduce ? 0 : Math.sin(time * 0.07 + 1) * 0.01 * Vis - pys * 0.025 * Vis;
-  camera.position.set(dx, yc + dd * 0.15 + dy, dd);
+  camera.position.set(dx, yc + dd * 0.17 + dy, dd);
   camTarget.set(dx * 0.35, yc, 0);
   camera.lookAt(camTarget);
   camera.updateMatrixWorld();
@@ -486,8 +460,9 @@ function resize() {
   camera.fov = narrow ? 30 : 26; camera.aspect = W / H; camera.updateProjectionMatrix();
   grade.uniforms.uRes.value.set(W * DPR, H * DPR);
   if (!candles.length || wasNarrow !== narrow) {
-    makeCandles();
-    if (state !== 'lit') {   // new candles come in lit, so start the story again
+    const first = !candles.length;
+    makeCandles(first);
+    if (state !== 'lit') {   // new candles light up again, so start the story again
       parts = []; state = 'lit'; writeT = 0; released = false;
       $('ui').classList.remove('hidden'); $('top').classList.remove('hidden'); $('title').classList.remove('out');
       $('h1').textContent = 'Make a wish.';
@@ -522,8 +497,7 @@ function buildText() {
   if (maxw > W * 0.9) { fs *= (W * 0.9) / maxw; g.font = font(fs); ls(fs); }
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   let flameTop = H;
-  for (const c of candles) flameTop = Math.min(flameTop, toScreen(c.bx, c.by + c.h + 0.62, c.bz)[1]);
-  for (const e of extras) flameTop = Math.min(flameTop, toScreen(e.x, e.y + (e.r || e.s / 2), e.z)[1]);
+  for (const c of candles) flameTop = Math.min(flameTop, toScreen(c.x, c.group.position.y + c.h + 0.55, c.z)[1]);
   const lh = fs * 1.06;
   const cy = clamp(flameTop * 0.5, fs * 0.8 + 50, flameTop - lh * lines.length * 0.5 - 10);
   lines.forEach((l, i) => g.fillText(l, W / 2, cy + (i - (lines.length - 1) / 2) * lh));
@@ -538,7 +512,6 @@ function buildText() {
   }
   for (let i = pts.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [pts[i], pts[j]] = [pts[j], pts[i]]; }
   textPts = pts.slice(0, reduce ? 900 : (narrow ? 1600 : 3000));
-  textMinX = -maxw / 2; textMaxX = maxw / 2;
 }
 
 // ---------- mic ----------
@@ -587,7 +560,7 @@ function spawnText() {
   for (let i = 0; i < textPts.length; i++) {
     const c = candles[i % candles.length], [tx, ty] = textPts[i];
     parts.push({ mode: 'text', x: c.fx + (Math.random() - 0.5) * 6, y: c.fy, z: c.z, tz: (Math.random() - 0.5) * 0.18,
-      vx: (Math.random() - 0.5) * 14, vy: -18 - Math.random() * 30,
+      vx: (Math.random() - 0.5) * 18, vy: -45 - Math.random() * 55,
       tx, ty, ph: Math.random() * 6.28, delay: 0.35 + Math.random() * 0.9, age: 0, size: 1.5 + Math.random() * 1.9, a: 0, big: Math.random() < 0.72 });
   }
 }
@@ -599,7 +572,7 @@ function releaseText() {
 // ---------- lighting the candles ----------
 function relightAll() {
   let i = 0;
-  for (const c of candles) if (!c.lit && c.lighting <= 0) c.lighting = 0.12 + (i++) * 0.2;
+  for (const c of [...candles].sort((a, b) => a.x - b.x)) if (!c.lit && c.lighting <= 0) c.lighting = 0.12 + (i++) * 0.22;
   if (!released) releaseText();
   state = 'lit'; writeT = 0;
   $('ui').classList.remove('hidden'); $('top').classList.remove('hidden'); $('title').classList.remove('out');
@@ -607,7 +580,7 @@ function relightAll() {
   $('hint').textContent = mic ? 'Blow.' : 'Hold the space bar or the screen to blow.';
 }
 function spark(c) {
-  for (let i = 0; i < 12; i++) parts.push({ mode: 'spark', x: c.fx, y: c.fy, z: c.z, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 80, age: 0, life: 0.35 + Math.random() * 0.3, size: 1, a: 1 });
+  for (let i = 0; i < 10; i++) parts.push({ mode: 'spark', x: c.fx, y: c.fy, z: c.z, vx: (Math.random() - 0.5) * 70, vy: -30 - Math.random() * 70, age: 0, life: 0.3 + Math.random() * 0.3, size: 1, a: 1 });
 }
 
 // ---------- input ----------
@@ -634,7 +607,7 @@ function tap(x, y) {
   if (state === 'done') return relightAll();
   let best = null, bd = 1e9;
   for (const c of outs) { const d = Math.hypot(c.sx - x, c.sy - y); if (d < bd) { bd = d; best = c; } }
-  if (best && bd < (2 * R / S) * 2.6) best.lighting = 0.01;
+  if (best && bd < (2 * best.r / S) * 2.4) best.lighting = 0.01;
 }
 
 // share
@@ -655,7 +628,7 @@ $('copyBtn').addEventListener('click', async () => {
 const camQ = new THREE.Quaternion();
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now; t += dt;
-  introT = Math.min(1, introT + dt / 2.6);
+  introT = Math.min(1, introT + dt / 3.2);
   const intro = reduce ? 1 : ease3(introT);
 
   // input
@@ -665,7 +638,7 @@ function frame(now) {
   blow += (target - blow) * (target > blow ? 0.45 : 0.07);
   if (!$('meter').classList.contains('gone')) $('meterFill').style.height = (blow * 100).toFixed(0) + '%';
 
-  // camera
+  // camera: a slow move in when the page opens, then a gentle drift
   pxs += (pxT - pxs) * Math.min(1, dt * 1.5); pys += (pyT - pys) * Math.min(1, dt * 1.5);
   placeCamera(t, intro, false);
   camQ.copy(camera.quaternion);
@@ -677,7 +650,7 @@ function frame(now) {
     const leanT = c.lit ? blow * c.kk * Math.sign(d) * (0.35 + 0.65 * Math.abs(d)) : 0;
     c.leanV += (leanT - c.lean) * 70 * dt; c.leanV *= Math.exp(-10 * dt); c.lean += c.leanV * dt;
     if (c.lit) {
-      c.ign = Math.min(1, c.ign + dt * 1.7);
+      c.ign = Math.min(1, c.ign + dt * 1.5);
       if (blow > c.th) c.heat -= (blow - c.th) * dt * 2.3 * c.burn; else c.heat = Math.min(1, c.heat + dt * 0.55);
       if (c.heat <= 0) { c.lit = false; c.heat = 0; c.emberV = 1; c.smokeT = 2.6; c.acc = 0; puff(c); }
     } else {
@@ -686,9 +659,6 @@ function frame(now) {
     }
   }
   const litNow = candles.filter(c => c.lit).length;
-  litSmooth += (litNow / candles.length - litSmooth) * Math.min(1, dt * 3);
-  const glowT = state === 'writing' && !released ? clamp((writeT - 1) / 1.6, 0, 1) : 0;
-  glow += (glowT - glow) * Math.min(1, dt * 2);
 
   // story
   const lighting = candles.some(c => c.lighting > 0);
@@ -709,53 +679,29 @@ function frame(now) {
     }
   }
 
-  // float: everything drifts gently, flies in at the start, and your breath pushes it a little
-  wind += (blow - wind) * Math.min(1, dt * 2.5);
-  for (const c of candles) {
-    if (!c.fl) continue;
-    const k = reduce ? 1 : ease3((t - c.delay) / 1.5);
-    const bob = Math.sin(t * 0.8 + c.ph) * 0.05;
-    const push = Math.sign(c.bx) * wind * 0.12;
-    c.group.position.set(c.bx + push, c.by + bob - (1 - k) * 0.9, c.bz);
-    c.group.rotation.set(Math.sin(t * 0.6 + c.ph) * 0.05, c.ry + Math.sin(t * 0.25 + c.ph) * 0.4, Math.sin(t * 0.5 + c.ph * 2) * 0.05 - push * 0.4);
-    c.group.scale.setScalar(0.6 + 0.4 * k);
-  }
-  for (const e of extras) {
-    const k = reduce ? 1 : ease3((t - e.delay) / 1.4);
-    if (e.ground) { e.obj.position.set(e.x + Math.sin(t * 0.3 + e.ph) * 0.03, e.r, e.z); e.obj.scale.setScalar(0.001 + 0.999 * k); continue; }
-    const bob = Math.sin(t * 0.7 + e.ph) * 0.06;
-    const push = Math.sign(e.x) * wind * (e.kind === 'ball' ? 0.35 : 0.2);
-    e.obj.position.set(e.x + push, e.y + bob - (1 - k) * 0.9 + wind * 0.05, e.z);
-    if (e.kind === 'tile') e.obj.rotation.set(Math.sin(t * 0.5 + e.ph) * 0.12, -Math.sign(e.x) * 0.35 + Math.sin(t * 0.35 + e.ph) * 0.25, Math.sin(t * 0.4 + e.ph) * 0.08 + push * 0.6);
-    else e.obj.rotation.y = t * 0.3 + e.ph;
-    e.obj.scale.setScalar(0.001 + 0.999 * k);
-  }
-
   // update the 3D candles
   for (const c of candles) {
-    const s = c.seed * 10, amp = 0.55 + 1.6 * blow;
-    const flick = clamp((Math.sin(t * 13 + s) * 0.5 + Math.sin(t * 7.3 + s * 2) * 0.3 + Math.sin(t * 23.1 + s * 3) * 0.2) * amp, -1, 1);
+    const s = c.seed * 10, amp = 0.45 + 1.6 * blow;
+    const flick = clamp((Math.sin(t * 11 + s) * 0.5 + Math.sin(t * 6.3 + s * 2) * 0.3 + Math.sin(t * 19.1 + s * 3) * 0.2) * amp, -1, 1);
     const life = c.ign * (0.45 + 0.55 * c.heat);
-    const L = c.lit ? (0.78 + 0.22 * flick) * life : 0;
+    const L = c.lit ? (0.82 + 0.18 * flick) * life : 0;
     const lean = clamp(c.lean, -1.4, 1.4);
     c.wick.rotation.z = -lean * 0.25;
     c.group.updateMatrixWorld();
-    tipV.set(0, c.h - 0.055 + 0.1, 0); c.group.localToWorld(tipV);
+    tipV.set(0, c.h - 0.055 + 0.075, 0); c.group.localToWorld(tipV);
     const wx = tipV.x + lean * 0.012, wy = tipV.y, wz = tipV.z;
-    c.x = wx; c.z = wz;
     c.fx = wx / S; c.fy = -wy / S;
     tipV.set(0, c.h * 0.5, 0); c.group.localToWorld(tipV);
     [c.sx, c.sy] = toScreen(tipV.x, tipV.y, tipV.z);
-    const fs = c.group.scale.x;
-    c.u.uGlow.value = L + c.emberV * 0.05;
+    c.u.uGlow.value = L + c.emberV * 0.08;
     const un = c.flame.material.uniforms;
     un.uTime.value = t; un.uLean.value = lean; un.uLife.value = Math.max(0.05, life); un.uVis.value = c.lit ? clamp(c.ign * 1.4, 0, 1) * (0.6 + 0.4 * c.heat) : 0; un.uBlow.value = blow;
     c.flame.visible = c.lit;
-    c.flame.position.set(wx, wy, wz); c.flame.quaternion.copy(camQ); c.flame.scale.setScalar(fs);
-    c.light.position.set(wx + lean * 0.22, wy + 0.24, wz + 0.04);
-    c.light.intensity = c.lit ? 0.6 * L : 0;
+    c.flame.position.set(wx, wy, wz); c.flame.quaternion.copy(camQ);
+    c.light.position.set(wx + lean * 0.2, wy + 0.2, wz + 0.05);
+    c.light.intensity = c.lit ? 0.55 * L : 0;
     c.ember.visible = c.emberV > 0.01;
-    if (c.ember.visible) { const e = c.emberV; c.ember.material.color.setRGB(2.4 * e, 2.2 * e, 4.6 * e); c.ember.position.set(0, c.h - 0.055 + 0.105, 0); }
+    if (c.ember.visible) { const e = c.emberV; c.ember.material.color.setRGB(3.2 * e, 1.0 * e, 0.25 * e); c.ember.position.set(0, c.h - 0.055 + 0.1, 0); }
   }
 
   // particles
@@ -787,19 +733,16 @@ function frame(now) {
   }
   if (parts.length > MAXP || parts.some(p => p.dead)) parts = parts.filter(p => !p.dead).slice(-MAXP);
   let n = 0;
-  const span = Math.max(1, textMaxX - textMinX);
   for (const p of parts) {
     if (p.delay > 0) continue;
     let a, s, col;
     if (p.mode === 'text' || p.mode === 'free') {
       const k = p.mode === 'text' ? clamp((p.age - 0.3) / 1.2, 0, 1) : 1;
-      const g = clamp((p.x - textMinX) / span, 0, 1);
-      const tc = [LAV[0] + (BLU[0] - LAV[0]) * g, LAV[1] + (BLU[1] - LAV[1]) * g, LAV[2] + (BLU[2] - LAV[2]) * g];
-      col = [SMK[0] + (tc[0] - SMK[0]) * k, SMK[1] + (tc[1] - SMK[1]) * k, SMK[2] + (tc[2] - SMK[2]) * k];
-      if (p.mode === 'text') { a = (p.big ? 0.32 : 0.62) * p.a; s = p.size * (p.big ? 3.4 : 1.25); }
-      else { a = (p.big ? 0.2 : 0.32) * p.a; s = p.size * (p.big ? 4 : 2); }
-    } else if (p.mode === 'wisp') { const k = p.age / p.life; a = p.a * 0.16 * Math.pow(1 - k, 1.3) * Math.min(1, p.age * 5); s = p.size * 1.7; col = SMK; }
-    else { a = 2.5 * (1 - p.age / p.life); s = 1.4; col = [1.6, 1.6, 2.2]; }
+      col = [SMK[0] + (TXT[0] - SMK[0]) * k, SMK[1] + (TXT[1] - SMK[1]) * k, SMK[2] + (TXT[2] - SMK[2]) * k];
+      if (p.mode === 'text') { a = (p.big ? 0.24 : 0.36) * p.a * (0.05 + 0.95 * k * k); s = p.size * (p.big ? 3.4 : 1.3) * (0.5 + 0.5 * k + 2.4 * k * (1 - k)); }
+      else { a = (p.big ? 0.16 : 0.26) * p.a; s = p.size * (p.big ? 4 : 2); }
+    } else if (p.mode === 'wisp') { const k = p.age / p.life; a = p.a * 0.14 * Math.pow(1 - k, 1.3) * Math.min(1, p.age * 5); s = p.size * 1.7; col = SMK; }
+    else { a = 2.2 * (1 - p.age / p.life); s = 1.2; col = SPK; }
     if (a <= 0.003) continue;
     pPos[n * 3] = p.x * S; pPos[n * 3 + 1] = -p.y * S; pPos[n * 3 + 2] = p.z;
     pCol[n * 3] = col[0]; pCol[n * 3 + 1] = col[1]; pCol[n * 3 + 2] = col[2];
